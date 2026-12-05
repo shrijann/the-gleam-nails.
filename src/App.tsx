@@ -1,12 +1,12 @@
-  import React, { useState, useEffect, useRef, useMemo } from 'react';
-  import {
-    motion,
-    AnimatePresence,
-    useScroll,
-    useTransform,
-    useReducedMotion,
-  } from 'framer-motion';
-  import {
+import React, { useState, useEffect, useRef, useMemo } from 'react';
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useTransform,
+  useReducedMotion,
+} from 'framer-motion';
+import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
@@ -22,6 +22,8 @@
   AlertCircle,
   BookOpen,
   MessageSquare,
+  MapPin,
+  Mail,
 } from 'lucide-react';
 
 const Instagram = ({ size = 16, className = '' }: { size?: number; className?: string }) => (
@@ -47,8 +49,6 @@ const Instagram = ({ size = 16, className = '' }: { size?: number; className?: s
  * ============================================================================
  * 1. BRAND CONFIGURATION & CUSTOMIZATION (`src/config/brand.ts` equivalent)
  * ============================================================================
- * Edit the values below to update contact details, WhatsApp booking links,
- * Instagram URLs, and studio notes without touching any UI component code.
  */
 const BRAND_CONFIG = {
   name: 'THE GLEAM NAILS',
@@ -56,24 +56,25 @@ const BRAND_CONFIG = {
   tagline: 'Artfully crafted nails. Unmistakably yours.',
   instagramHandle: '@thegleamnails_',
   instagramUrl: 'https://www.instagram.com/thegleamnails_/',
-  // Replace with your real WhatsApp number in international format (no '+' or spaces), e.g., '15551234567'
-  // Leave as '' if you prefer clients to use Instagram DM or Copy-to-Clipboard first.
-  whatsappPhoneNumber: '',
-  // Editable Contact & Studio Placeholders (never fabricated)
-  contactEmailPlaceholder: '[studio-email@yourdomain.com — Edit in BRAND_CONFIG]',
-  studioLocationPlaceholder: '[City / Private Studio Neighborhood — Edit in BRAND_CONFIG]',
-  studioHoursPlaceholder: '[By Appointment Only — Edit Hours in BRAND_CONFIG]',
+  facebookName: 'Thegleamnails on Facebook',
+  artists: ['@nitisaaa.bjr', '@sayami_nickey'],
+  whatsappPhoneNumber: '9779748461761',
+  phoneDisplay: '+977 9748461761',
+  contactEmail: 'nitisabajracharya6@gmail.com',
+  studioLocation: 'Huprachaur, Hetauda-4, Nepal (Home-Based Nail Studio)',
+  mapsUrl: 'https://maps.app.goo.gl/6hCHLSXurprY9CLr6',
+  studioHours: 'By Appointment • Flexible timing depending on design & prep',
+  pricingNote: 'Contact us or DM us for exact pricing based on length, shape & design.',
+  durationNote:
+    'Session timing is an estimate—intricate 3D art, removals, or longer extensions may take extra time.',
   bookingNotice:
-    'Direct Concierge Mode: Submitting prepares your formatted inquiry to send directly via Instagram DM, WhatsApp, or Clipboard—no automated calendar hold is placed until confirmed by the artist.',
+    'Direct Concierge Mode: Preparing your inquiry lets you send directly via WhatsApp, Gmail, or Instagram DM (@thegleamnails_) with your details pre-filled.',
 };
 
 /**
  * ============================================================================
  * 2. STRUCTURED DATA: GALLERY (`src/data/gallery.ts` equivalent)
  * ============================================================================
- * Replace `imageUrl` with local paths (e.g. '/images/set-01.jpg') or high-res
- * URLs from your own portfolio. Verified high-resolution Unsplash photography
- * is used as curated editorial placeholders.
  */
 export type GalleryCategory =
   | 'All'
@@ -102,7 +103,7 @@ const GALLERY_ITEMS: NailDesignItem[] = [
     title: 'Oxblood Velvet & Liquid Mirror',
     category: 'Chrome & Metallic',
     finish: 'High-Gloss Mirror Chrome & Deep Burgundy',
-    medium: 'Gel-X Almond Extensions',
+    medium: 'Soft Gel-X Almond Extensions',
     aspect: 'tall',
     imageUrl:
       'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&q=85',
@@ -154,13 +155,13 @@ const GALLERY_ITEMS: NailDesignItem[] = [
     title: 'Atelier Press-On: Silk & Garnet',
     category: 'Custom Sets',
     finish: 'Reusable Custom-Sized Press-On Set',
-    medium: 'Hand-Painted Soft Gel Tips',
+    medium: 'Custom Handmade Press-On Nails',
     aspect: 'square',
     imageUrl:
       'https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=1200&q=85',
     alt: 'Luxury custom press-on nail set displayed with deep red and soft neutral tones',
     editorialNote:
-      'Bespoke 10-piece custom-fitted press-on wardrobe crafted for multiple wears with salon-grade retention.',
+      'Bespoke 10-piece custom-fitted handmade press-on set crafted for multiple wears.',
   },
   {
     id: 'gleam-06',
@@ -180,7 +181,7 @@ const GALLERY_ITEMS: NailDesignItem[] = [
     title: 'Bare Silk & Cuticle Precision',
     category: 'Minimal & Elegant',
     finish: 'Sheer Ivory Nude Gloss',
-    medium: 'Russian-Style Cuticle Care & Hard Gel',
+    medium: 'Cuticle Care & Hard Gel',
     aspect: 'square',
     imageUrl:
       'https://images.unsplash.com/photo-1604902396830-aca29e19b067?auto=format&fit=crop&w=1200&q=85',
@@ -193,7 +194,7 @@ const GALLERY_ITEMS: NailDesignItem[] = [
     title: 'Gilded Crescent French',
     category: 'French Tips',
     finish: 'Brushed Metallic & Sheer Blush',
-    medium: 'Gel-X Medium Oval',
+    medium: 'Soft Gel-X Medium Oval',
     aspect: 'portrait',
     imageUrl:
       'https://images.unsplash.com/photo-1583255448430-17c5eda08e5c?auto=format&fit=crop&w=1200&q=85',
@@ -206,13 +207,13 @@ const GALLERY_ITEMS: NailDesignItem[] = [
     title: 'Sculpted Pearl Corset',
     category: '3D Nail Art',
     finish: 'Raised Embossed Gel & Satin Sheen',
-    medium: 'Custom Mixed-Media Nail Art',
+    medium: 'Custom Mixed-Media 3D Nail Art',
     aspect: 'square',
     imageUrl:
       'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=1200&q=85',
     alt: 'Textural 3D luxury beauty editorial detail in soft pearl and rose undertones',
     editorialNote:
-      'Tactile three-dimensional linework inspired by couture draping and iridescent freshwater pearl.',
+      'Tactile three-dimensional linework inspired by couture draping and iridescent pearl finishes.',
   },
   {
     id: 'gleam-10',
@@ -243,8 +244,6 @@ const GALLERY_CATEGORIES: GalleryCategory[] = [
  * ============================================================================
  * 3. STRUCTURED DATA: SERVICES (`src/data/services.ts` equivalent)
  * ============================================================================
- * All prices and durations are explicitly marked as editable placeholders
- * so no unverified pricing or policy claims are fabricated.
  */
 export interface ServiceItem {
   id: string;
@@ -252,22 +251,22 @@ export interface ServiceItem {
   name: string;
   subtitle: string;
   description: string;
-  pricePlaceholder: string;
-  durationPlaceholder: string;
+  priceText: string;
+  durationText: string;
   highlights: string[];
 }
 
 const SERVICES_DATA: ServiceItem[] = [
   {
-    id: 'gel-x',
+    id: 'soft-gel-x',
     number: '01',
-    name: 'Gel-X Extensions',
-    subtitle: 'Featherlight Soft-Gel Architecture',
+    name: 'Soft Gel-X',
+    subtitle: 'Featherlight Soft-Gel Extensions',
     description:
-      'Full-cover soft gel extensions tailored to your natural nail bed for immediate length, refined curvature, and soak-off gentleness without heavy odor or dust.',
-    pricePlaceholder: '[Starting Price — Edit in SERVICES_DATA]',
-    durationPlaceholder: '[Est. Duration — e.g., 90–120 mins]',
-    highlights: ['Custom shape & length', 'Includes meticulous cuticle prep', 'Ideal canvas for nail art'],
+      'Full-cover soft gel extensions tailored to your natural nail bed for immediate length, refined curvature, and gentle soak-off removal.',
+    priceText: 'Contact us / DM us for pricing',
+    durationText: 'Varies by length & art (extra time if needed)',
+    highlights: ['Custom shape & length', 'Includes clean cuticle prep', 'Ideal canvas for nail art'],
   },
   {
     id: 'hard-gel',
@@ -275,10 +274,10 @@ const SERVICES_DATA: ServiceItem[] = [
     name: 'Hard Gel',
     subtitle: 'Structured Strength & Natural Elegance',
     description:
-      'High-durability builder gel engineered to reinforce natural nails or sculpt resilient extensions with a crisp apex and glassy, non-porous finish.',
-    pricePlaceholder: '[Starting Price — Edit in SERVICES_DATA]',
-    durationPlaceholder: '[Est. Duration — e.g., 90–135 mins]',
-    highlights: ['Structured overlay or sculpted length', 'Long-wear infill compatible', 'Superior chip resistance'],
+      'High-durability builder gel engineered to reinforce natural nails or sculpt resilient extensions with a crisp apex and glassy gloss.',
+    priceText: 'Contact us / DM us for pricing',
+    durationText: 'Varies by set & prep (extra time if needed)',
+    highlights: ['Structured overlay or sculpted length', 'Long-wear durability', 'High-gloss finish'],
   },
   {
     id: 'poly-gel',
@@ -287,8 +286,8 @@ const SERVICES_DATA: ServiceItem[] = [
     subtitle: 'Hybrid Control & Sculptural Balance',
     description:
       'Combining the lightweight feel of gel with the structural stability of acrylic for balanced, comfortable extensions crafted with precision.',
-    pricePlaceholder: '[Starting Price — Edit in SERVICES_DATA]',
-    durationPlaceholder: '[Est. Duration — e.g., 105–150 mins]',
+    priceText: 'Contact us / DM us for pricing',
+    durationText: 'Varies by length & shape (extra time if needed)',
     highlights: ['Flexible yet strong wear', 'Custom-tailored nail architecture', 'Smooth, refined profile'],
   },
   {
@@ -297,32 +296,54 @@ const SERVICES_DATA: ServiceItem[] = [
     name: 'Acrylic Nails',
     subtitle: 'Classic High-Structure Sculpting',
     description:
-      'Precision monomer-and-polymer sculpting for clients desiring crisp edges, dramatic silhouettes, and enduring structural integrity.',
-    pricePlaceholder: '[Starting Price — Edit in SERVICES_DATA]',
-    durationPlaceholder: '[Est. Duration — e.g., 105–150 mins]',
-    highlights: ['Crisp coffin, almond & stiletto forms', 'High-impact durability', 'Custom pigmented or clear base'],
+      'Precision sculpting for clients desiring crisp edges, dramatic silhouettes, and enduring structural integrity.',
+    priceText: 'Contact us / DM us for pricing',
+    durationText: 'Varies by length & design (extra time if needed)',
+    highlights: ['Coffin, almond, square & stiletto', 'Strong structural hold', 'Custom base & finish'],
+  },
+  {
+    id: '3d-nail-art',
+    number: '05',
+    name: '3D Nail Art & Custom Designs',
+    subtitle: 'Bespoke Hand-Painted & Dimensional Artistry',
+    description:
+      'From mirror chrome, aura blends, and micro-French tips to sculpted 3D textures—each set is crafted around your reference ideas.',
+    priceText: 'Contact us / DM us for pricing',
+    durationText: 'Extra time allotted for intricate 3D details',
+    highlights: ['Sculpted 3D textures & charms', 'Chrome, cat-eye & hand-painted art', 'Custom reference matching'],
   },
   {
     id: 'custom-press-ons',
-    number: '05',
-    name: 'Custom Press-On Nails',
+    number: '06',
+    name: 'Custom Handmade Press-On Nails',
     subtitle: 'Reusable Couture Sets Made to Order',
     description:
-      'Hand-painted, salon-grade press-on sets sized individually to your nails. Designed for effortless application, special occasions, and multiple re-wears.',
-    pricePlaceholder: '[Starting Price — Edit in SERVICES_DATA]',
-    durationPlaceholder: '[Turnaround — Edit Production Window]',
-    highlights: ['Custom sizing kit or measurements', 'Reusable with proper care', 'Includes application prep kit'],
+      'Handmade, salon-grade press-on sets sized individually to your nails—great for events, everyday wear, and multiple re-uses.',
+    priceText: 'Contact us / DM us for pricing',
+    durationText: 'Handmade to order • DM for turnaround',
+    highlights: ['Custom-sized to your nails', 'Reusable with gentle care', 'Available via DM / Facebook'],
   },
   {
-    id: 'nail-art-custom',
-    number: '06',
-    name: 'Nail Art & Custom Designs',
-    subtitle: 'Bespoke Hand-Painted & Dimensional Artistry',
+    id: 'toe-nail-extensions',
+    number: '07',
+    name: 'Toe Nail Extensions',
+    subtitle: 'Clean, Symmetrical Pedicure Sculpting',
     description:
-      'From mirror chrome, aura gradients, and micro-French lines to 3D sculptural relief—every set is composed as miniature wearable art.',
-    pricePlaceholder: '[Tiered Add-On Price — Edit in SERVICES_DATA]',
-    durationPlaceholder: '[+30–60 mins depending on complexity]',
-    highlights: ['Hand-painted fine linework', 'Chrome, pearl & 3D textures', 'Bespoke moodboard consultation'],
+      'Refined gel or acrylic toe nail extensions shaped neatly for a polished, sandal-ready look with optional matching polish or art.',
+    priceText: 'Contact us / DM us for pricing',
+    durationText: 'Varies by prep & design (extra time if needed)',
+    highlights: ['Even, natural-looking shape', 'Clean cuticle detailing', 'Gloss or custom accent finish'],
+  },
+  {
+    id: 'remove-hard-gel',
+    number: '08',
+    name: 'Remove Hard Gel',
+    subtitle: 'Careful & Gentle Product Removal',
+    description:
+      'Safe removal of hard gel or extensions with careful filing/soak-off and nail care to keep your natural nails healthy.',
+    priceText: 'Contact us / DM us for pricing',
+    durationText: 'Depends on product thickness (extra time if needed)',
+    highlights: ['Protects natural nail plate', 'Gentle finishing care', 'Great before a fresh set or break'],
   },
 ];
 
@@ -330,7 +351,6 @@ const SERVICES_DATA: ServiceItem[] = [
  * ============================================================================
  * 4. STRUCTURED DATA: TESTIMONIALS (`src/data/testimonials.ts` equivalent)
  * ============================================================================
- * Clearly labeled development placeholders—zero fabricated reviews or names.
  */
 interface TestimonialPlaceholder {
   id: string;
@@ -343,27 +363,27 @@ interface TestimonialPlaceholder {
 const TESTIMONIALS_PLACEHOLDERS: TestimonialPlaceholder[] = [
   {
     id: 'review-slot-01',
-    label: 'Sample Client Review Placeholder 01',
+    label: 'Client Note Slot 01',
     quote:
-      '“[Replace with verified client feedback highlighting attention to cuticle detail, shape symmetry, and how long the set lasted.]”',
-    clientAttribution: '[Client Initials / Handle — Replace with Real Review]',
-    serviceTag: 'Gel-X & Chrome Artistry',
+      '“[Replace with verified client feedback from Hetauda or custom press-on orders highlighting shape, prep, and retention.]”',
+    clientAttribution: '[Client Name / Handle — Replace with Real Review]',
+    serviceTag: 'Soft Gel-X & 3D Art',
   },
   {
     id: 'review-slot-02',
-    label: 'Sample Client Review Placeholder 02',
+    label: 'Client Note Slot 02',
     quote:
-      '“[Replace with genuine client note about custom press-on fit, packaging presentation, or bespoke design consultation.]”',
-    clientAttribution: '[Client Initials / Handle — Replace with Real Review]',
+      '“[Replace with genuine client note about custom handmade press-on sizing, packaging, or event nails.]”',
+    clientAttribution: '[Client Name / Handle — Replace with Real Review]',
     serviceTag: 'Custom Handmade Press-On Set',
   },
   {
     id: 'review-slot-03',
-    label: 'Sample Client Review Placeholder 03',
+    label: 'Client Note Slot 03',
     quote:
-      '“[Replace with authentic client testimonial regarding studio atmosphere, cleanliness, and custom editorial nail design.]”',
-    clientAttribution: '[Client Initials / Handle — Replace with Real Review]',
-    serviceTag: 'Structured Hard Gel Set',
+      '“[Replace with authentic client testimonial regarding the home-based studio in Huprachaur, Hetauda-4.]”',
+    clientAttribution: '[Client Name / Handle — Replace with Real Review]',
+    serviceTag: 'Hard Gel & Toe Extensions',
   },
 ];
 
@@ -376,48 +396,44 @@ interface FAQItem {
   id: string;
   question: string;
   answer: string;
-  isPolicyPlaceholder?: boolean;
 }
 
 const FAQ_ITEMS: FAQItem[] = [
   {
-    id: 'faq-services',
-    question: 'Which nail services and enhancement systems do you offer?',
+    id: 'faq-location-artists',
+    question: 'Where is The Gleam Nails located and who are the artists?',
     answer:
-      'The Gleam Nails specializes in Gel-X extensions, structured hard gel, poly gel, acrylic enhancements, bespoke hand-painted nail art, and custom-sized reusable press-on nail sets. Each appointment begins with detailed nail prep to ensure clean aesthetics and lasting wear.',
+      'The Gleam Nails is a home-based nail studio located in Huprachaur, Hetauda-4, Nepal (Google Maps: https://maps.app.goo.gl/6hCHLSXurprY9CLr6). It is operated by home-based nail technicians @nitisaaa.bjr and @sayami_nickey.',
   },
   {
-    id: 'faq-custom-designs',
-    question: 'Can I request a custom design or send inspiration photos before my appointment?',
+    id: 'faq-services',
+    question: 'Which nail services do you offer?',
     answer:
-      'Yes. Custom nail art is at the heart of the studio. When submitting your booking request below, share your reference notes, preferred color palette, length, and finish (such as chrome, 3D sculpting, or micro-French) so the appropriate time and artistry tier can be reserved.',
+      'We offer Soft Gel-X, hard gel, poly gel, acrylic extensions, 3D nail art, custom handmade press-on nail sets, toe nail extensions, and hard gel removal.',
+  },
+  {
+    id: 'faq-pricing',
+    question: 'How do I check prices for a set or press-on order?',
+    answer:
+      'Because every design varies by nail length, shape, 3D details, and customization, please contact us or DM us on Instagram, WhatsApp, Facebook, or Gmail with your design idea for pricing.',
+  },
+  {
+    id: 'faq-duration',
+    question: 'What if my appointment or custom set takes more time than estimated?',
+    answer:
+      'Estimated session times are flexible guidelines. Intricate 3D nail art, removals, or longer extensions can take additional time—we always allow extra buffer time so your nails are finished with care rather than rushed.',
   },
   {
     id: 'faq-booking',
-    question: 'How does booking an appointment work?',
+    question: 'How do I book an appointment or order custom press-ons?',
     answer:
-      '[Editable Studio Policy Placeholder: Outline your exact deposit requirement, booking release schedule, and confirmation window here. Currently, clients compose their request on this site and send it directly via Instagram DM (@thegleamnails_) or WhatsApp for personal confirmation.]',
-    isPolicyPlaceholder: true,
-  },
-  {
-    id: 'faq-press-ons',
-    question: 'How do custom handmade press-on nail orders work?',
-    answer:
-      '[Editable Press-On Policy Placeholder: Specify how clients submit nail measurements (e.g., sizing kit vs. millimeter guide), estimated creation turnaround time, shipping/pickup options, and what is included in each custom box.]',
-    isPolicyPlaceholder: true,
-  },
-  {
-    id: 'faq-cancellations',
-    question: 'What is your policy on rescheduling, late arrivals, and cancellations?',
-    answer:
-      '[Editable Cancellation Policy Placeholder: Insert your official notice period (e.g., 24 or 48 hours), grace period for late arrivals, and deposit transfer terms so clients have clear expectations prior to booking.]',
-    isPolicyPlaceholder: true,
+      'You can fill out the booking form below and send your message directly through WhatsApp (+977 9748461761), Gmail (nitisabajracharya6@gmail.com), Instagram (@thegleamnails_), or Thegleamnails on Facebook.',
   },
   {
     id: 'faq-aftercare',
-    question: 'How should I prepare for my set and care for my nails afterward?',
+    question: 'How should I care for my nails after an appointment?',
     answer:
-      'Arrive with bare nails unless a removal service has been added to your booking. Afterward, apply cuticle oil daily, wear gloves when handling harsh cleaning agents, and never use your nails as tools to preserve both the gloss finish and natural nail health.',
+      'Avoid using your nails as tools to open cans or peel labels, apply cuticle oil regularly, and book a proper removal (such as Remove Hard Gel) instead of picking off enhancements.',
   },
 ];
 
@@ -477,11 +493,6 @@ interface RoseBloomProps {
   intensity?: 'subtle' | 'medium';
 }
 
-/**
- * Signature atmospheric "Bloom" effect:
- * A slow-breathing, out-of-focus rose & deep burgundy light passing through
- * translucent shadow. Automatically static when `prefers-reduced-motion` is active.
- */
 const RoseBloom: React.FC<RoseBloomProps> = ({
   className = '',
   intensity = 'subtle',
@@ -548,7 +559,7 @@ const EditorialReveal: React.FC<EditorialRevealProps> = ({
 
 /**
  * ============================================================================
- * 8. OWNER SETUP & DEPLOYMENT GUIDE MODAL (Embedded README.md)
+ * 8. OWNER SETUP & DEPLOYMENT GUIDE MODAL
  * ============================================================================
  */
 interface OwnerGuideModalProps {
@@ -590,13 +601,13 @@ const OwnerGuideModal: React.FC<OwnerGuideModalProps> = ({ isOpen, onClose }) =>
             <div className="flex items-start justify-between border-b border-white/10 pb-5">
               <div>
                 <p className="text-[11px] uppercase tracking-[0.28em] text-[#D9A1AE]">
-                  Documentation & Maintenance
+                  Documentation &amp; Maintenance
                 </p>
                 <h2
                   id="owner-guide-title"
-                  className="mt-1 font-serif text-2xl font-normal tracking-tight sm:text-3xl"
+                  className="mt-1 font-editorial text-2xl font-normal tracking-tight sm:text-3xl"
                 >
-                  Owner Setup, Customization & Deployment Guide
+                  Owner Setup, Customization &amp; Deployment Guide
                 </h2>
               </div>
               <button
@@ -612,53 +623,31 @@ const OwnerGuideModal: React.FC<OwnerGuideModalProps> = ({ isOpen, onClose }) =>
             <div className="mt-6 space-y-6 text-sm leading-relaxed text-[#F3EEE9]/80">
               <section>
                 <h3 className="font-serif text-lg text-[#F3EEE9]">
-                  1. Local Setup & Running in VS Code
+                  1. Local Setup &amp; Running in VS Code
                 </h3>
                 <pre className="mt-2 overflow-x-auto border border-white/10 bg-[#0A090B] p-4 font-mono text-xs text-[#D9A1AE]">
-{`npm create vite@latest the-gleam-nails -- --template react-ts
-cd the-gleam-nails
-npm install framer-motion lucide-react
-npm install -D tailwindcss postcss autoprefixer
-npx tailwindcss init -p
+{`npm install
 npm run dev`}
                 </pre>
               </section>
 
               <section>
                 <h3 className="font-serif text-lg text-[#F3EEE9]">
-                  2. Replacing Sample Images with Your Instagram Photography
+                  2. Studio Details &amp; Contact Channels Configured
                 </h3>
                 <p className="mt-1">
-                  Create a <code className="text-[#D9A1AE]">public/images/</code> folder in your project root, add your high-resolution nail photographs (e.g., <code className="text-[#D9A1AE]">set-01.jpg</code>), and update the <code className="text-[#D9A1AE]">imageUrl</code> fields inside <code className="text-[#D9A1AE]">GALLERY_ITEMS</code> and <code className="text-[#D9A1AE]">INSTAGRAM_POSTS</code> to <code className="text-[#D9A1AE]">'/images/set-01.jpg'</code>.
+                  Studio location (<code className="text-[#D9A1AE]">{BRAND_CONFIG.studioLocation}</code>), Google Maps link, work email (<code className="text-[#D9A1AE]">{BRAND_CONFIG.contactEmail}</code>), and WhatsApp (<code className="text-[#D9A1AE]">{BRAND_CONFIG.phoneDisplay}</code>) are set inside <code className="text-[#D9A1AE]">BRAND_CONFIG</code>.
                 </p>
               </section>
 
               <section>
                 <h3 className="font-serif text-lg text-[#F3EEE9]">
-                  3. Updating Services, Starting Prices & Durations
-                </h3>
-                <p className="mt-1">
-                  Locate <code className="text-[#D9A1AE]">SERVICES_DATA</code> at the top of the file. Replace the bracketed <code className="text-[#D9A1AE]">pricePlaceholder</code> and <code className="text-[#D9A1AE]">durationPlaceholder</code> strings with your official rates and appointment lengths.
-                </p>
-              </section>
-
-              <section>
-                <h3 className="font-serif text-lg text-[#F3EEE9]">
-                  4. Configuring WhatsApp & Instagram Booking Links
-                </h3>
-                <p className="mt-1">
-                  In <code className="text-[#D9A1AE]">BRAND_CONFIG</code>, add your international phone number (digits only, e.g., <code className="text-[#D9A1AE]">'15551234567'</code>) to <code className="text-[#D9A1AE]">whatsappPhoneNumber</code>. Once set, the booking form automatically activates a direct one-click WhatsApp pre-filled message button alongside Instagram DM (<code className="text-[#D9A1AE]">@thegleamnails_</code>).
-                </p>
-              </section>
-
-              <section>
-                <h3 className="font-serif text-lg text-[#F3EEE9]">
-                  5. Building & Deploying to Vercel via GitHub
+                  3. Pushing Updates to GitHub &amp; Vercel
                 </h3>
                 <ol className="mt-2 list-decimal space-y-1.5 pl-5">
-                  <li>Run <code className="text-[#D9A1AE]">npm run build</code> to verify there are zero TypeScript or bundle errors.</li>
-                  <li>Initialize Git and push your repository to GitHub (<code className="text-[#D9A1AE]">git init &amp;&amp; git add . &amp;&amp; git commit -m "Initial launch"</code>).</li>
-                  <li>Import the GitHub repository into <strong>Vercel</strong> (Framework Preset: <strong>Vite</strong>) and click <strong>Deploy</strong>.</li>
+                  <li>Save changes in VS Code (<code className="text-[#D9A1AE]">Ctrl + S</code>).</li>
+                  <li>Run <code className="text-[#D9A1AE]">git add . &amp;&amp; git commit -m "Update studio details" &amp;&amp; git push</code>.</li>
+                  <li>Vercel automatically deploys the updated site from your <code className="text-[#D9A1AE]">main</code> branch.</li>
                 </ol>
               </section>
             </div>
@@ -687,12 +676,12 @@ export function App() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   // FAQ Accordion State
-  const [openFaqId, setOpenFaqId] = useState<string | null>('faq-services');
+  const [openFaqId, setOpenFaqId] = useState<string | null>('faq-location-artists');
 
   // Booking Concierge Form State
   const [bookingForm, setBookingForm] = useState({
     customerName: '',
-    contactMethod: 'Instagram DM',
+    contactMethod: 'WhatsApp',
     contactHandle: '',
     preferredService: SERVICES_DATA[0].name,
     preferredDate: '',
@@ -721,7 +710,7 @@ export function App() {
 
   // Inject Google Fonts & Document Metadata
   useEffect(() => {
-    document.title = 'The Gleam Nails | Custom Nail Art & Luxury Nail Designs';
+    document.title = 'The Gleam Nails | Custom Nail Art & Studio in Hetauda';
 
     const existingFontLink = document.getElementById('gleam-google-fonts');
     if (!existingFontLink) {
@@ -733,7 +722,6 @@ export function App() {
       document.head.appendChild(link);
     }
 
-    // Set dark background on body to prevent white overscroll flash
     document.body.style.backgroundColor = '#0A090B';
     document.body.style.color = '#F3EEE9';
   }, []);
@@ -784,7 +772,6 @@ export function App() {
     };
   }, [lightboxIndex, filteredGallery.length]);
 
-  // Smooth Scroll Helper
   const scrollToSection = (sectionId: string) => {
     setMobileMenuOpen(false);
     const el = document.getElementById(sectionId);
@@ -793,7 +780,6 @@ export function App() {
     }
   };
 
-  // Pre-fill Booking Form from a Service Card or Lightbox Design
   const handleSelectForBooking = (options: {
     serviceName?: string;
     designNote?: string;
@@ -810,7 +796,6 @@ export function App() {
     scrollToSection('contact');
   };
 
-  // Validate & Prepare Honest Booking Concierge Message
   const handlePrepareBookingInquiry = (e: React.FormEvent) => {
     e.preventDefault();
     const errors: Record<string, string> = {};
@@ -839,12 +824,14 @@ export function App() {
     }
 
     const formattedSummary = [
-      `THE GLEAM NAILS — Appointment Inquiry`,
-      `------------------------------------`,
+      `THE GLEAM NAILS — Appointment / Press-On Inquiry`,
+      `--------------------------------------------------`,
       `Name: ${bookingForm.customerName.trim()}`,
-      `Preferred Contact (${bookingForm.contactMethod}): ${bookingForm.contactHandle.trim()}`,
+      `Preferred Reply Via (${bookingForm.contactMethod}): ${bookingForm.contactHandle.trim()}`,
       `Service: ${bookingForm.preferredService}`,
-      `Preferred Date / Window: ${bookingForm.preferredDate.trim()}`,
+      `Preferred Date / Timeframe: ${bookingForm.preferredDate.trim()}`,
+      `Studio Location: Huprachaur, Hetauda-4`,
+      `Pricing: Contact us / DM for quote`,
       `Design Inspiration / Notes: ${
         bookingForm.inspirationNotes.trim() || 'Open to artist recommendation'
       }`,
@@ -866,11 +853,27 @@ export function App() {
   };
 
   const whatsappDirectHref = useMemo(() => {
-    if (!preparedInquiry || !BRAND_CONFIG.whatsappPhoneNumber) return null;
     const digits = BRAND_CONFIG.whatsappPhoneNumber.replace(/\D/g, '');
     if (!digits) return null;
-    return `https://wa.me/${digits}?text=${encodeURIComponent(preparedInquiry)}`;
-  }, [preparedInquiry]);
+    const text =
+      preparedInquiry ||
+      `Hi The Gleam Nails! I would like to inquire about ${bookingForm.preferredService} in Huprachaur, Hetauda-4.`;
+    return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+  }, [preparedInquiry, bookingForm.preferredService]);
+
+  const gmailComposeHref = useMemo(() => {
+    const subject = `The Gleam Nails Inquiry — ${bookingForm.preferredService}`;
+    const body =
+      preparedInquiry ||
+      `Hi The Gleam Nails,\n\nI would like to book / ask about ${bookingForm.preferredService} (Huprachaur, Hetauda-4).\n\nName: ${
+        bookingForm.customerName || ''
+      }\nPreferred Date/Time: ${bookingForm.preferredDate || ''}\nNotes: ${
+        bookingForm.inspirationNotes || ''
+      }`;
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+      BRAND_CONFIG.contactEmail
+    )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }, [preparedInquiry, bookingForm]);
 
   const activeLightboxItem =
     lightboxIndex !== null ? filteredGallery[lightboxIndex] : null;
@@ -880,7 +883,6 @@ export function App() {
       className="min-h-screen overflow-x-clip bg-[#0A090B] text-[#F3EEE9] antialiased selection:bg-[#581C2B] selection:text-[#F3EEE9]"
       style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}
     >
-      {/* Custom Utility Styles for Editorial Serif & Subtle Grain */}
       <style>{`
         .font-editorial {
           font-family: 'Cormorant Garamond', Georgia, serif;
@@ -901,7 +903,6 @@ export function App() {
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-12">
-          {/* Brand Wordmark */}
           <a
             href="#home"
             onClick={(e) => {
@@ -918,7 +919,6 @@ export function App() {
             </span>
           </a>
 
-          {/* Desktop Navigation Links */}
           <nav
             aria-label="Primary Navigation"
             className="hidden items-center gap-9 md:flex"
@@ -941,7 +941,6 @@ export function App() {
             ))}
           </nav>
 
-          {/* Desktop Primary CTA & Mobile Toggle */}
           <div className="flex items-center gap-4">
             <button
               type="button"
@@ -967,7 +966,6 @@ export function App() {
           </div>
         </div>
 
-        {/* Mobile Navigation Drawer */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
@@ -1018,7 +1016,6 @@ export function App() {
         ref={heroRef}
         className="relative flex min-h-screen items-center overflow-hidden pt-24 pb-16"
       >
-        {/* Background Editorial Photography with Parallax */}
         <motion.div
           style={{ y: heroImageY, scale: heroImageScale }}
           className="absolute inset-0 z-0"
@@ -1028,29 +1025,26 @@ export function App() {
             alt="Dramatic luxury macro portrait of glossy deep burgundy and metallic chrome nail artistry"
             className="h-full w-full object-cover object-center opacity-55"
           />
-          {/* Rich Multi-Directional Editorial Vignette for Contrast */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#0A090B] via-[#0A090B]/82 to-[#0A090B]/30" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0A090B] via-transparent to-[#0A090B]/60" />
         </motion.div>
 
-        {/* Signature Atmospheric Rose Light Bloom */}
         <RoseBloom
           intensity="medium"
           className="left-[-8%] top-[18%] h-[380px] w-[380px] sm:h-[540px] sm:w-[540px]"
         />
 
-        {/* Hero Editorial Content */}
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 lg:px-12">
           <div className="max-w-3xl">
             <motion.div
               initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: LUXURY_EASE }}
-              className="mb-6 flex items-center gap-3"
+              className="mb-6 flex flex-wrap items-center gap-3"
             >
               <span className="h-[1px] w-10 bg-[#D9A1AE]/70" />
-              <span className="text-[11px] uppercase tracking-[0.32em] text-[#D9A1AE]">
-                Bespoke Nail Artistry &bull; {BRAND_CONFIG.instagramHandle}
+              <span className="text-[11px] uppercase tracking-[0.28em] text-[#D9A1AE]">
+                Huprachaur, Hetauda-4 &bull; {BRAND_CONFIG.instagramHandle}
               </span>
             </motion.div>
 
@@ -1071,12 +1065,11 @@ export function App() {
               transition={{ duration: 0.9, delay: 0.24, ease: LUXURY_EASE }}
               className="mt-6 max-w-xl text-base font-light leading-relaxed text-[#F3EEE9]/80 sm:text-lg"
             >
-              Artfully crafted nails. Unmistakably yours. Sculpted Gel-X,
-              structured hard gel, and hand-painted press-on sets finished with
-              editorial precision.
+              Home-based nail studio in Huprachaur, Hetauda-4 offering Soft Gel-X,
+              hard gel, poly gel, acrylics, 3D nail art, toe extensions, and
+              custom handmade press-on nails.
             </motion.p>
 
-            {/* Primary & Secondary Hero CTAs */}
             <motion.div
               initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
@@ -1103,7 +1096,6 @@ export function App() {
           </div>
         </div>
 
-        {/* Restrained Animated Scroll Indicator */}
         <motion.button
           type="button"
           onClick={() => scrollToSection('nail-art')}
@@ -1137,14 +1129,10 @@ export function App() {
       {/* =====================================================================
           C. FEATURED NAIL ART GALLERY ("Art worth a closer look.")
       ===================================================================== */}
-      <section
-        id="nail-art"
-        className="relative py-24 sm:py-32"
-      >
+      <section id="nail-art" className="relative py-24 sm:py-32">
         <RoseBloom className="right-[-10%] top-[12%] h-[420px] w-[420px]" />
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-12">
-          {/* Editorial Section Header */}
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <EditorialReveal>
               <p className="text-[11px] uppercase tracking-[0.3em] text-[#D9A1AE]">
@@ -1158,7 +1146,6 @@ export function App() {
               </p>
             </EditorialReveal>
 
-            {/* Category Filter Pills */}
             <EditorialReveal delay={0.1}>
               <div
                 role="tablist"
@@ -1188,14 +1175,12 @@ export function App() {
             </EditorialReveal>
           </div>
 
-          {/* Asymmetric Editorial Masonry Grid */}
           <motion.div
             layout
             className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
           >
             <AnimatePresence mode="popLayout">
               {filteredGallery.map((item, idx) => {
-                // Varied editorial proportions on desktop
                 const spanClasses =
                   item.aspect === 'tall'
                     ? 'sm:row-span-2 aspect-[3/4] sm:aspect-auto sm:min-h-[540px]'
@@ -1230,10 +1215,8 @@ export function App() {
                         className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                       />
 
-                      {/* Subtle Permanent Bottom Scrim + Hover Deepening */}
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0A090B]/95 via-[#0A090B]/25 to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-95" />
 
-                      {/* Editorial Metadata Overlay */}
                       <div className="absolute inset-x-0 bottom-0 flex flex-col justify-end p-6 sm:p-7">
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-[10px] uppercase tracking-[0.26em] text-[#D9A1AE]">
@@ -1264,10 +1247,7 @@ export function App() {
       {/* =====================================================================
           D. SIGNATURE SERVICES ("The art of the perfect set.")
       ===================================================================== */}
-      <section
-        id="services"
-        className="relative bg-[#0E0C10] py-24 sm:py-32"
-      >
+      <section id="services" className="relative bg-[#0E0C10] py-24 sm:py-32">
         <RoseBloom className="left-[5%] bottom-[10%] h-[400px] w-[400px]" />
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-12">
@@ -1280,9 +1260,7 @@ export function App() {
                 The art of the perfect set.
               </h2>
               <p className="mt-4 text-sm font-light leading-relaxed text-[#F3EEE9]/70 sm:text-base">
-                Every appointment is tailored to your nail structure, lifestyle,
-                and aesthetic vision. Starting investment and appointment
-                durations below are marked as editable studio placeholders.
+                Contact us or DM us for pricing tailored to your design. {BRAND_CONFIG.durationNote}
               </p>
             </EditorialReveal>
           </div>
@@ -1322,23 +1300,22 @@ export function App() {
                   </ul>
                 </div>
 
-                {/* Editable Price & Duration Placeholders + Booking Action */}
                 <div className="mt-8 border-t border-white/10 pt-5">
                   <div className="space-y-1.5 text-xs">
                     <div className="flex items-center justify-between gap-2 text-[#F3EEE9]/85">
                       <span className="uppercase tracking-[0.16em] text-[#F3EEE9]/45">
-                        Investment
+                        Price
                       </span>
                       <span className="font-medium text-[#D9A1AE]">
-                        {service.pricePlaceholder}
+                        {service.priceText}
                       </span>
                     </div>
                     <div className="flex items-center justify-between gap-2 text-[#F3EEE9]/85">
                       <span className="uppercase tracking-[0.16em] text-[#F3EEE9]/45">
-                        Duration
+                        Time
                       </span>
-                      <span className="text-[#F3EEE9]/75">
-                        {service.durationPlaceholder}
+                      <span className="text-right text-[#F3EEE9]/75">
+                        {service.durationText}
                       </span>
                     </div>
                   </div>
@@ -1363,7 +1340,7 @@ export function App() {
       <div className="luxury-divider h-[1px] w-full" />
 
       {/* =====================================================================
-          E. BRAND STORY ("Made with intention. Finished with a little gleam.")
+          E. BRAND STORY & STUDIO LOCATION ("Made with intention.")
       ===================================================================== */}
       <section id="about" className="relative py-24 sm:py-32">
         <RoseBloom
@@ -1373,7 +1350,6 @@ export function App() {
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-12">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            {/* Editorial Split Photograph */}
             <EditorialReveal className="lg:col-span-6">
               <div className="relative overflow-hidden border border-white/15 bg-[#141216] p-3">
                 <div className="aspect-[4/5] overflow-hidden">
@@ -1385,16 +1361,15 @@ export function App() {
                   />
                 </div>
                 <div className="mt-3 flex items-center justify-between px-1 text-[10px] uppercase tracking-[0.24em] text-[#F3EEE9]/50">
-                  <span>{BRAND_CONFIG.name}</span>
-                  <span>Precision &bull; Individuality &bull; Gloss</span>
+                  <span>Huprachaur, Hetauda-4</span>
+                  <span>@nitisaaa.bjr &bull; @sayami_nickey</span>
                 </div>
               </div>
             </EditorialReveal>
 
-            {/* Brand Narrative */}
             <EditorialReveal delay={0.12} className="lg:col-span-6">
               <p className="text-[11px] uppercase tracking-[0.3em] text-[#D9A1AE]">
-                The Studio Philosophy
+                Home-Based Studio &bull; Hetauda
               </p>
               <h2 className="mt-4 font-editorial text-4xl font-normal leading-[1.1] tracking-tight text-[#F3EEE9] sm:text-5xl lg:text-6xl">
                 Made with intention. Finished with a little gleam.
@@ -1402,48 +1377,60 @@ export function App() {
 
               <div className="mt-8 space-y-5 text-base font-light leading-relaxed text-[#F3EEE9]/80">
                 <p>
-                  At <strong className="font-normal text-[#F3EEE9]">The Gleam Nails</strong>,
-                  nail artistry is approached as quiet luxury and wearable
-                  design. Rather than rushed, assembly-line appointments, every
-                  set is built around clean preparation, balanced structure, and
-                  details tailored specifically to your hands.
+                  <strong className="font-normal text-[#F3EEE9]">The Gleam Nails</strong> is
+                  a home-based nail studio located in <strong className="font-normal text-[#F3EEE9]">Huprachaur, Hetauda-4, Nepal</strong>,
+                  offering Soft Gel-X, hard gel, poly gel, acrylic extensions, 3D nail art,
+                  toe nail extensions, hard gel removal, and custom handmade press-on nails.
                 </p>
                 <p>
-                  Whether you gravitate toward translucent blush overlays,
-                  liquid-mirror chrome, sculptural 3D textures, or reusable
-                  custom-fitted press-on sets, each design is crafted to feel
-                  intentional, refined, and unmistakably personal.
+                  Operated by home-based nail technicians{' '}
+                  <span className="text-[#D9A1AE]">@nitisaaa.bjr</span> and{' '}
+                  <span className="text-[#D9A1AE]">@sayami_nickey</span>. Appointments and
+                  custom handmade press-on orders can be placed via WhatsApp, Gmail,
+                  Instagram, or <strong className="font-normal text-[#F3EEE9]">{BRAND_CONFIG.facebookName}</strong>.
                 </p>
                 <p className="border-l border-[#D9A1AE]/50 pl-4 text-sm italic text-[#F3EEE9]/65">
-                  [Editable Artist Note Placeholder: Add a short personal welcome
-                  message, your studio location neighborhood, or your creative
-                  specialty here when ready.]
+                  Need pricing or session details? Contact us or DM us—and if a design or
+                  removal takes extra time, we gladly give it the care it needs.
                 </p>
+              </div>
+
+              <div className="mt-8 flex flex-wrap gap-4">
+                <a
+                  href={BRAND_CONFIG.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 border border-[#D9A1AE]/70 bg-[#581C2B]/60 px-6 py-3 text-xs uppercase tracking-[0.2em] text-[#F3EEE9] transition hover:bg-[#581C2B]"
+                >
+                  <MapPin className="h-4 w-4 text-[#D9A1AE]" />
+                  <span>Open Studio Location on Maps</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
               </div>
 
               <div className="mt-10 grid grid-cols-3 gap-4 border-t border-white/10 pt-8">
                 <div>
                   <p className="font-editorial text-2xl text-[#D9A1AE] sm:text-3xl">
-                    Bespoke
+                    Hetauda-4
                   </p>
                   <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-[#F3EEE9]/55">
-                    Hand-Crafted Sets
+                    Huprachaur Studio
                   </p>
                 </div>
                 <div>
                   <p className="font-editorial text-2xl text-[#D9A1AE] sm:text-3xl">
-                    Reusable
+                    Press-Ons
                   </p>
                   <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-[#F3EEE9]/55">
-                    Custom Press-Ons
+                    Custom Handmade
                   </p>
                 </div>
                 <div>
                   <p className="font-editorial text-2xl text-[#D9A1AE] sm:text-3xl">
-                    Editorial
+                    DM / Quote
                   </p>
                   <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-[#F3EEE9]/55">
-                    Detail &amp; Finish
+                    Custom Pricing
                   </p>
                 </div>
               </div>
@@ -1455,17 +1442,14 @@ export function App() {
       <div className="luxury-divider h-[1px] w-full" />
 
       {/* =====================================================================
-          F. HOW BOOKING WORKS & HONEST INTERACTIVE BOOKING CONCIERGE
+          F. BOOKING CONCIERGE (WHATSAPP, GMAIL & INSTAGRAM REDIRECTS)
       ===================================================================== */}
-      <section
-        id="contact"
-        className="relative bg-[#0E0C10] py-24 sm:py-32"
-      >
+      <section id="contact" className="relative bg-[#0E0C10] py-24 sm:py-32">
         <RoseBloom className="left-[-8%] top-[15%] h-[440px] w-[440px]" />
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-12">
           <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-12">
-            {/* Left Column: 3-Step Process */}
+            {/* Left Column: 3-Step Process & Direct Contact Info */}
             <div className="lg:col-span-5">
               <EditorialReveal>
                 <p className="text-[11px] uppercase tracking-[0.3em] text-[#D9A1AE]">
@@ -1475,27 +1459,27 @@ export function App() {
                   Reserve your next set.
                 </h2>
                 <p className="mt-4 text-sm font-light leading-relaxed text-[#F3EEE9]/70">
-                  Compose your appointment or custom press-on inquiry below. Once
-                  validated, you can send your formatted details directly via
-                  Instagram DM or WhatsApp.
+                  Fill out your details to prepare your booking message, then send
+                  directly via WhatsApp, Gmail, or Instagram DM. Contact or DM us for
+                  pricing.
                 </p>
 
                 <div className="mt-10 space-y-8 border-t border-white/10 pt-8">
                   {[
                     {
                       step: '01',
-                      title: 'Discover your style.',
-                      desc: 'Explore the portfolio to note shapes, finishes, and art details that resonate with your aesthetic.',
+                      title: 'Pick your service & style.',
+                      desc: 'Choose Soft Gel-X, hard gel, poly gel, acrylics, 3D nail art, toe extensions, removal, or custom press-ons.',
                     },
                     {
                       step: '02',
-                      title: 'Choose your service.',
-                      desc: 'Select Gel-X, hard gel, poly gel, acrylics, or a custom reusable press-on wardrobe.',
+                      title: 'Ask for pricing & timing.',
+                      desc: 'Message us for pricing—and note that intricate sets or removals may take extra time so we do them right.',
                     },
                     {
                       step: '03',
-                      title: 'Book your appointment.',
-                      desc: 'Prepare your inquiry summary and send it directly to @thegleamnails_ to finalize your date.',
+                      title: 'Redirect to WhatsApp, Gmail, or IG.',
+                      desc: 'Send your pre-filled inquiry directly to WhatsApp (+977 9748461761), Gmail, or @thegleamnails_.',
                     },
                   ].map((item) => (
                     <div key={item.step} className="flex gap-5">
@@ -1514,28 +1498,29 @@ export function App() {
                   ))}
                 </div>
 
-                {/* Direct Social Shortcut */}
-                <div className="mt-10 border border-white/10 bg-[#141216] p-5">
+                {/* Direct Contact Shortcuts */}
+                <div className="mt-10 space-y-2.5 border border-white/10 bg-[#141216] p-5 text-xs">
                   <p className="text-[11px] uppercase tracking-[0.22em] text-[#D9A1AE]">
-                    Direct Social Concierge
+                    Direct Studio Contact
                   </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#F3EEE9]/70">
-                    Prefer to message right away? Reach out on Instagram at{' '}
-                    <a
-                      href={BRAND_CONFIG.instagramUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[#F3EEE9] underline decoration-[#D9A1AE]/60 underline-offset-4 hover:text-[#D9A1AE]"
-                    >
-                      {BRAND_CONFIG.instagramHandle}
-                    </a>
-                    .
+                  <p className="text-[#F3EEE9]/80">
+                    <strong>Location:</strong> {BRAND_CONFIG.studioLocation}
+                  </p>
+                  <p className="text-[#F3EEE9]/80">
+                    <strong>Phone / WhatsApp:</strong> {BRAND_CONFIG.phoneDisplay}
+                  </p>
+                  <p className="break-all text-[#F3EEE9]/80">
+                    <strong>Email:</strong> {BRAND_CONFIG.contactEmail}
+                  </p>
+                  <p className="text-[#F3EEE9]/80">
+                    <strong>Social:</strong> {BRAND_CONFIG.instagramHandle} &bull;{' '}
+                    {BRAND_CONFIG.facebookName}
                   </p>
                 </div>
               </EditorialReveal>
             </div>
 
-            {/* Right Column: Honest Booking Concierge Composer */}
+            {/* Right Column: Booking Form & Redirect Buttons */}
             <div className="lg:col-span-7">
               <EditorialReveal delay={0.1}>
                 <div className="border border-white/12 bg-[#141216] p-6 sm:p-10">
@@ -1544,8 +1529,7 @@ export function App() {
                       Appointment &amp; Custom Set Inquiry
                     </h3>
                     <p className="mt-1 text-xs text-[#F3EEE9]/60">
-                      Required fields are marked with *. Your message is
-                      formatted locally for direct sending.
+                      Contact or DM us for pricing. Required fields are marked with *.
                     </p>
                   </div>
 
@@ -1555,7 +1539,6 @@ export function App() {
                     className="mt-6 space-y-5"
                   >
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                      {/* Customer Name */}
                       <div>
                         <label
                           htmlFor="customerName"
@@ -1573,7 +1556,7 @@ export function App() {
                               customerName: e.target.value,
                             })
                           }
-                          placeholder="e.g., Camille Laurent"
+                          placeholder="Your name"
                           className="mt-2 w-full border border-white/15 bg-[#0A090B] px-4 py-3 text-sm text-[#F3EEE9] placeholder:text-[#F3EEE9]/30 focus:border-[#D9A1AE] focus:outline-none"
                         />
                         {formErrors.customerName && (
@@ -1584,13 +1567,12 @@ export function App() {
                         )}
                       </div>
 
-                      {/* Preferred Contact Method */}
                       <div>
                         <label
                           htmlFor="contactMethod"
                           className="block text-[11px] uppercase tracking-[0.2em] text-[#F3EEE9]/75"
                         >
-                          Preferred Contact Method *
+                          Preferred Reply App *
                         </label>
                         <select
                           id="contactMethod"
@@ -1603,15 +1585,14 @@ export function App() {
                           }
                           className="mt-2 w-full border border-white/15 bg-[#0A090B] px-4 py-3 text-sm text-[#F3EEE9] focus:border-[#D9A1AE] focus:outline-none"
                         >
-                          <option value="Instagram DM">Instagram DM</option>
                           <option value="WhatsApp">WhatsApp</option>
-                          <option value="Email">Email</option>
+                          <option value="Gmail">Gmail</option>
+                          <option value="Instagram DM">Instagram DM</option>
                         </select>
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                      {/* Contact Handle / Phone / Email */}
                       <div>
                         <label
                           htmlFor="contactHandle"
@@ -1637,8 +1618,8 @@ export function App() {
                             bookingForm.contactMethod === 'Instagram DM'
                               ? '@yourhandle'
                               : bookingForm.contactMethod === 'WhatsApp'
-                              ? '+1 (555) 000-0000'
-                              : 'you@example.com'
+                              ? '+977 98XXXXXXXX'
+                              : 'you@gmail.com'
                           }
                           className="mt-2 w-full border border-white/15 bg-[#0A090B] px-4 py-3 text-sm text-[#F3EEE9] placeholder:text-[#F3EEE9]/30 focus:border-[#D9A1AE] focus:outline-none"
                         />
@@ -1650,7 +1631,6 @@ export function App() {
                         )}
                       </div>
 
-                      {/* Preferred Service */}
                       <div>
                         <label
                           htmlFor="preferredService"
@@ -1678,7 +1658,6 @@ export function App() {
                       </div>
                     </div>
 
-                    {/* Preferred Date / Window */}
                     <div>
                       <label
                         htmlFor="preferredDate"
@@ -1696,7 +1675,7 @@ export function App() {
                             preferredDate: e.target.value,
                           })
                         }
-                        placeholder="e.g., Next Friday afternoon, or Dec 18 for custom press-on delivery"
+                        placeholder="e.g., This weekend afternoon, or custom press-on order"
                         className="mt-2 w-full border border-white/15 bg-[#0A090B] px-4 py-3 text-sm text-[#F3EEE9] placeholder:text-[#F3EEE9]/30 focus:border-[#D9A1AE] focus:outline-none"
                       />
                       {formErrors.preferredDate && (
@@ -1707,7 +1686,6 @@ export function App() {
                       )}
                     </div>
 
-                    {/* Design Inspiration / Notes */}
                     <div>
                       <label
                         htmlFor="inspirationNotes"
@@ -1725,7 +1703,7 @@ export function App() {
                             inspirationNotes: e.target.value,
                           })
                         }
-                        placeholder="Share preferred length (short/medium/long), shape (almond/coffin/oval), color palette, chrome or 3D accents, and whether you need removal..."
+                        placeholder="Share preferred length, shape, 3D art idea, toe extensions, or hard gel removal notes..."
                         className="mt-2 w-full border border-white/15 bg-[#0A090B] px-4 py-3 text-sm text-[#F3EEE9] placeholder:text-[#F3EEE9]/30 focus:border-[#D9A1AE] focus:outline-none"
                       />
                     </div>
@@ -1738,7 +1716,49 @@ export function App() {
                     </button>
                   </form>
 
-                  {/* Honest Prepared Inquiry & Direct Handoff Panel */}
+                  {/* Direct Redirect Buttons Always Accessible */}
+                  <div className="mt-6 border-t border-white/10 pt-6">
+                    <p className="mb-3 text-[11px] uppercase tracking-[0.2em] text-[#D9A1AE]">
+                      Direct Booking &amp; Inquiry Redirects
+                    </p>
+                    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                      {whatsappDirectHref && (
+                        <a
+                          href={whatsappDirectHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-2 border border-[#D9A1AE]/70 bg-[#581C2B] px-5 py-3 text-xs uppercase tracking-[0.2em] text-[#F3EEE9] transition hover:bg-[#6D2336]"
+                        >
+                          <MessageSquare className="h-4 w-4 text-[#D9A1AE]" />
+                          <span>WhatsApp ({BRAND_CONFIG.phoneDisplay})</span>
+                        </a>
+                      )}
+
+                      <a
+                        href={gmailComposeHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 border border-white/25 bg-[#0A090B] px-5 py-3 text-xs uppercase tracking-[0.2em] text-[#F3EEE9] transition hover:border-[#D9A1AE]"
+                      >
+                        <Mail className="h-4 w-4 text-[#D9A1AE]" />
+                        <span>Send via Gmail</span>
+                      </a>
+
+                      <a
+                        href={BRAND_CONFIG.instagramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={handleCopyInquiry}
+                        className="inline-flex items-center justify-center gap-2 border border-white/25 bg-[#0A090B] px-5 py-3 text-xs uppercase tracking-[0.2em] text-[#F3EEE9] transition hover:border-[#D9A1AE]"
+                      >
+                        <Instagram className="h-4 w-4 text-[#D9A1AE]" />
+                        <span>DM on Instagram</span>
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    </div>
+                  </div>
+
+                  {/* Prepared Inquiry Summary */}
                   <AnimatePresence>
                     {preparedInquiry && (
                       <motion.div
@@ -1751,7 +1771,7 @@ export function App() {
                           <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#D9A1AE]" />
                           <div>
                             <p className="text-xs uppercase tracking-[0.2em] text-[#D9A1AE]">
-                              Inquiry Ready to Send — Not Yet Submitted
+                              Inquiry Ready to Send
                             </p>
                             <p className="mt-1 text-xs leading-relaxed text-[#F3EEE9]/75">
                               {BRAND_CONFIG.bookingNotice}
@@ -1782,38 +1802,38 @@ export function App() {
                             )}
                           </button>
 
+                          {whatsappDirectHref && (
+                            <a
+                              href={whatsappDirectHref}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center justify-center gap-2 border border-[#D9A1AE]/70 bg-[#581C2B] px-5 py-3 text-xs uppercase tracking-[0.2em] text-[#F3EEE9] transition hover:bg-[#6D2336]"
+                            >
+                              <MessageSquare className="h-4 w-4" />
+                              <span>Open WhatsApp with Message</span>
+                            </a>
+                          )}
+
+                          <a
+                            href={gmailComposeHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center justify-center gap-2 border border-white/25 bg-[#141216] px-5 py-3 text-xs uppercase tracking-[0.2em] text-[#F3EEE9] transition hover:border-[#D9A1AE]"
+                          >
+                            <Mail className="h-4 w-4 text-[#D9A1AE]" />
+                            <span>Open Gmail Compose</span>
+                          </a>
+
                           <a
                             href={BRAND_CONFIG.instagramUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={handleCopyInquiry}
-                            className="inline-flex items-center justify-center gap-2 border border-[#D9A1AE]/70 bg-[#581C2B] px-5 py-3 text-xs uppercase tracking-[0.2em] text-[#F3EEE9] transition hover:bg-[#6D2336]"
+                            className="inline-flex items-center justify-center gap-2 border border-white/25 bg-[#141216] px-5 py-3 text-xs uppercase tracking-[0.2em] text-[#F3EEE9] transition hover:border-[#D9A1AE]"
                           >
-                            <Instagram className="h-4 w-4" />
-                            <span>Copy &amp; Open Instagram DM</span>
-                            <ExternalLink className="h-3.5 w-3.5" />
+                            <Instagram className="h-4 w-4 text-[#D9A1AE]" />
+                            <span>Copy &amp; Open Instagram</span>
                           </a>
-
-                          {whatsappDirectHref ? (
-                            <a
-                              href={whatsappDirectHref}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center justify-center gap-2 border border-white/25 bg-[#141216] px-5 py-3 text-xs uppercase tracking-[0.2em] text-[#F3EEE9] transition hover:border-[#D9A1AE]"
-                            >
-                              <MessageSquare className="h-4 w-4 text-[#D9A1AE]" />
-                              <span>Send via WhatsApp</span>
-                            </a>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={() => setOwnerGuideOpen(true)}
-                              className="inline-flex items-center justify-center gap-2 border border-white/10 px-4 py-3 text-[11px] uppercase tracking-[0.18em] text-[#F3EEE9]/50 transition hover:border-white/25 hover:text-[#F3EEE9]/80"
-                            >
-                              <SlidersHorizontal className="h-3.5 w-3.5" />
-                              <span>Configure WhatsApp Number</span>
-                            </button>
-                          )}
                         </div>
                       </motion.div>
                     )}
@@ -1828,7 +1848,7 @@ export function App() {
       <div className="luxury-divider h-[1px] w-full" />
 
       {/* =====================================================================
-          G. TESTIMONIALS (Clearly Labeled Development Placeholders)
+          G. TESTIMONIALS
       ===================================================================== */}
       <section className="relative py-24 sm:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
@@ -1843,7 +1863,7 @@ export function App() {
                 </h2>
               </div>
               <p className="text-xs uppercase tracking-[0.2em] text-[#F3EEE9]/45">
-                [Sample Placeholders — Replace with Verified Client Reviews]
+                [Editable Client Review Slots]
               </p>
             </div>
           </EditorialReveal>
@@ -1911,7 +1931,6 @@ export function App() {
             </div>
           </EditorialReveal>
 
-          {/* 6-Tile Editorial Instagram Grid */}
           <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
             {INSTAGRAM_POSTS.map((post, idx) => (
               <EditorialReveal key={post.id} delay={idx * 0.04}>
@@ -1941,7 +1960,7 @@ export function App() {
       <div className="luxury-divider h-[1px] w-full" />
 
       {/* =====================================================================
-          I. FREQUENTLY ASKED QUESTIONS (Accessible Accordion)
+          I. FREQUENTLY ASKED QUESTIONS
       ===================================================================== */}
       <section className="relative py-24 sm:py-32">
         <div className="mx-auto max-w-4xl px-6 lg:px-12">
@@ -2011,14 +2030,14 @@ export function App() {
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-12">
           <div className="grid grid-cols-1 gap-12 pb-16 md:grid-cols-12">
-            {/* Brand Column */}
             <div className="md:col-span-5">
               <p className="font-editorial text-2xl tracking-[0.24em] text-[#F3EEE9]">
                 {BRAND_CONFIG.name}
               </p>
               <p className="mt-4 max-w-sm text-sm font-light leading-relaxed text-[#F3EEE9]/65">
-                {BRAND_CONFIG.tagline} Specializing in Gel-X, hard gel, poly
-                gel, acrylics, and custom handmade press-on nails.
+                {BRAND_CONFIG.tagline} Home-based nail studio in Huprachaur,
+                Hetauda-4 offering Soft Gel-X, hard gel, poly gel, acrylics, 3D
+                art, toe extensions, removal &amp; custom press-ons.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-4">
                 <button
@@ -2029,18 +2048,17 @@ export function App() {
                   Book Your Set
                 </button>
                 <a
-                  href={BRAND_CONFIG.instagramUrl}
+                  href={BRAND_CONFIG.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 border border-white/15 px-5 py-3 text-xs uppercase tracking-[0.2em] text-[#F3EEE9]/80 transition hover:border-[#D9A1AE] hover:text-[#F3EEE9]"
                 >
-                  <Instagram className="h-4 w-4 text-[#D9A1AE]" />
-                  <span>{BRAND_CONFIG.instagramHandle}</span>
+                  <MapPin className="h-4 w-4 text-[#D9A1AE]" />
+                  <span>Google Maps</span>
                 </a>
               </div>
             </div>
 
-            {/* Services Quick Links */}
             <div className="md:col-span-3">
               <p className="text-[11px] uppercase tracking-[0.26em] text-[#D9A1AE]">
                 Services
@@ -2062,7 +2080,6 @@ export function App() {
               </ul>
             </div>
 
-            {/* Editable Contact & Studio Details */}
             <div className="md:col-span-4">
               <p className="text-[11px] uppercase tracking-[0.26em] text-[#D9A1AE]">
                 Studio &amp; Inquiries
@@ -2070,34 +2087,51 @@ export function App() {
               <ul className="mt-4 space-y-3 text-xs leading-relaxed text-[#F3EEE9]/65">
                 <li>
                   <span className="block uppercase tracking-[0.18em] text-[#F3EEE9]/40">
-                    Instagram
+                    Location
                   </span>
                   <a
-                    href={BRAND_CONFIG.instagramUrl}
+                    href={BRAND_CONFIG.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#F3EEE9]/85 hover:text-[#D9A1AE]"
+                    className="text-[#F3EEE9]/85 underline decoration-[#D9A1AE]/50 underline-offset-4 hover:text-[#D9A1AE]"
                   >
-                    {BRAND_CONFIG.instagramHandle}
+                    {BRAND_CONFIG.studioLocation}
                   </a>
                 </li>
                 <li>
                   <span className="block uppercase tracking-[0.18em] text-[#F3EEE9]/40">
-                    Location
+                    Phone / WhatsApp
                   </span>
-                  <span>{BRAND_CONFIG.studioLocationPlaceholder}</span>
+                  <a
+                    href={whatsappDirectHref || '#contact'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#F3EEE9]/85 hover:text-[#D9A1AE]"
+                  >
+                    {BRAND_CONFIG.phoneDisplay}
+                  </a>
                 </li>
                 <li>
                   <span className="block uppercase tracking-[0.18em] text-[#F3EEE9]/40">
-                    Hours
+                    Work Email
                   </span>
-                  <span>{BRAND_CONFIG.studioHoursPlaceholder}</span>
+                  <a
+                    href={gmailComposeHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="break-all text-[#F3EEE9]/85 hover:text-[#D9A1AE]"
+                  >
+                    {BRAND_CONFIG.contactEmail}
+                  </a>
                 </li>
                 <li>
                   <span className="block uppercase tracking-[0.18em] text-[#F3EEE9]/40">
-                    Direct Email
+                    Artists &amp; Socials
                   </span>
-                  <span>{BRAND_CONFIG.contactEmailPlaceholder}</span>
+                  <span>
+                    {BRAND_CONFIG.artists.join(' & ')} &bull;{' '}
+                    {BRAND_CONFIG.instagramHandle} &bull; {BRAND_CONFIG.facebookName}
+                  </span>
                 </li>
               </ul>
             </div>
@@ -2143,7 +2177,6 @@ export function App() {
               transition={{ duration: 0.3, ease: LUXURY_EASE }}
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Image Viewport */}
               <div className="relative bg-[#0A090B] lg:col-span-7">
                 <img
                   src={activeLightboxItem.imageUrl}
@@ -2151,7 +2184,6 @@ export function App() {
                   className="max-h-[60vh] w-full object-cover lg:h-[74vh] lg:max-h-none"
                 />
 
-                {/* Previous / Next Controls */}
                 <button
                   type="button"
                   onClick={() =>
@@ -2177,7 +2209,6 @@ export function App() {
                 </button>
               </div>
 
-              {/* Editorial Details Sidebar */}
               <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
                 <div>
                   <div className="flex items-center justify-between">
@@ -2243,7 +2274,6 @@ export function App() {
         )}
       </AnimatePresence>
 
-      {/* Owner Setup & Deployment Guide Modal */}
       <OwnerGuideModal
         isOpen={ownerGuideOpen}
         onClose={() => setOwnerGuideOpen(false)}
