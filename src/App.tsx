@@ -14,7 +14,6 @@ import {
   Plus,
   Minus,
   Check,
-  Sparkles,
   Menu,
   ExternalLink,
   AlertCircle,
