@@ -14,7 +14,6 @@ import {
   Plus,
   Minus,
   Check,
-  Copy,
   Sparkles,
   Menu,
   ExternalLink,
@@ -46,7 +45,7 @@ const Instagram = ({ size = 16, className = '' }: { size?: number; className?: s
 
 /**
  * ============================================================================
- * 1. BRAND CONFIGURATION & CUSTOMIZATION (`src/config/brand.ts` equivalent)
+ * 1. BRAND CONFIGURATION & CUSTOMIZATION
  * ============================================================================
  */
 const BRAND_CONFIG = {
@@ -66,13 +65,11 @@ const BRAND_CONFIG = {
   pricingNote: 'Contact us or DM us for exact pricing based on length, shape & design.',
   durationNote:
     'Session timing is an estimate—intricate 3D art, removals, or longer extensions may take extra time.',
-  bookingNotice:
-    'Direct Concierge Mode: Preparing your inquiry lets you send directly via WhatsApp, Gmail, or Instagram DM (@thegleamnails_) with your details pre-filled.',
 };
 
 /**
  * ============================================================================
- * 2. STRUCTURED DATA: GALLERY (`src/data/gallery.ts` equivalent)
+ * 2. STRUCTURED DATA: GALLERY
  * ============================================================================
  */
 export type GalleryCategory =
@@ -241,7 +238,7 @@ const GALLERY_CATEGORIES: GalleryCategory[] = [
 
 /**
  * ============================================================================
- * 3. STRUCTURED DATA: SERVICES (`src/data/services.ts` equivalent)
+ * 3. STRUCTURED DATA: SERVICES
  * ============================================================================
  */
 export interface ServiceItem {
@@ -348,7 +345,7 @@ const SERVICES_DATA: ServiceItem[] = [
 
 /**
  * ============================================================================
- * 4. STRUCTURED DATA: TESTIMONIALS (`src/data/testimonials.ts` equivalent)
+ * 4. STRUCTURED DATA: TESTIMONIALS
  * ============================================================================
  */
 interface TestimonialPlaceholder {
@@ -388,7 +385,7 @@ const TESTIMONIALS_PLACEHOLDERS: TestimonialPlaceholder[] = [
 
 /**
  * ============================================================================
- * 5. STRUCTURED DATA: FAQs (`src/data/faqs.ts` equivalent)
+ * 5. STRUCTURED DATA: FAQs
  * ============================================================================
  */
 interface FAQItem {
@@ -426,7 +423,7 @@ const FAQ_ITEMS: FAQItem[] = [
     id: 'faq-booking',
     question: 'How do I book an appointment or order custom press-ons?',
     answer:
-      'You can fill out the booking form below and send your message directly through WhatsApp (+977 9748461761), Gmail (nitisabajracharya6@gmail.com), Instagram (@thegleamnails_), or Thegleamnails on Facebook.',
+      'Submit the booking form to send your details directly to nitisabajracharya6@gmail.com, or tap Mail App / WhatsApp (+977 9748461761) / Instagram (@thegleamnails_) / Thegleamnails on Facebook.',
   },
   {
     id: 'faq-aftercare',
@@ -438,7 +435,7 @@ const FAQ_ITEMS: FAQItem[] = [
 
 /**
  * ============================================================================
- * 6. INSTAGRAM EDITORIAL GRID (`src/data/instagram.ts` equivalent)
+ * 6. INSTAGRAM EDITORIAL GRID
  * ============================================================================
  */
 const INSTAGRAM_POSTS = [
@@ -622,32 +619,22 @@ const OwnerGuideModal: React.FC<OwnerGuideModalProps> = ({ isOpen, onClose }) =>
             <div className="mt-6 space-y-6 text-sm leading-relaxed text-[#F3EEE9]/80">
               <section>
                 <h3 className="font-serif text-lg text-[#F3EEE9]">
-                  1. Local Setup &amp; Running in VS Code
-                </h3>
-                <pre className="mt-2 overflow-x-auto border border-white/10 bg-[#0A090B] p-4 font-mono text-xs text-[#D9A1AE]">
-{`npm install
-npm run dev`}
-                </pre>
-              </section>
-
-              <section>
-                <h3 className="font-serif text-lg text-[#F3EEE9]">
-                  2. Studio Details &amp; Contact Channels Configured
+                  1. First-Time Email Activation for {BRAND_CONFIG.contactEmail}
                 </h3>
                 <p className="mt-1">
-                  Studio location (<code className="text-[#D9A1AE]">{BRAND_CONFIG.studioLocation}</code>), Google Maps link, work email (<code className="text-[#D9A1AE]">{BRAND_CONFIG.contactEmail}</code>), and WhatsApp (<code className="text-[#D9A1AE]">{BRAND_CONFIG.phoneDisplay}</code>) are set inside <code className="text-[#D9A1AE]">BRAND_CONFIG</code>.
+                  Booking form submissions send directly to <code className="text-[#D9A1AE]">{BRAND_CONFIG.contactEmail}</code> via FormSubmit. Submit one test booking from your live site and click the activation link sent to <code className="text-[#D9A1AE]">{BRAND_CONFIG.contactEmail}</code> so future inquiries arrive automatically.
                 </p>
               </section>
 
               <section>
                 <h3 className="font-serif text-lg text-[#F3EEE9]">
-                  3. Pushing Updates to GitHub &amp; Vercel
+                  2. Pushing Updates to GitHub &amp; Vercel
                 </h3>
-                <ol className="mt-2 list-decimal space-y-1.5 pl-5">
-                  <li>Save changes in VS Code (<code className="text-[#D9A1AE]">Ctrl + S</code>).</li>
-                  <li>Run <code className="text-[#D9A1AE]">git add . &amp;&amp; git commit -m "Update studio details" &amp;&amp; git push</code>.</li>
-                  <li>Vercel automatically deploys the updated site from your <code className="text-[#D9A1AE]">main</code> branch.</li>
-                </ol>
+                <pre className="mt-2 overflow-x-auto border border-white/10 bg-[#0A090B] p-4 font-mono text-xs text-[#D9A1AE]">
+{`git add .
+git commit -m "Direct email booking & mailto fix"
+git push`}
+                </pre>
               </section>
             </div>
           </motion.div>
@@ -665,19 +652,15 @@ npm run dev`}
 export function App() {
   const prefersReducedMotion = useReducedMotion();
 
-  // Navigation & Mobile Drawer State
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [ownerGuideOpen, setOwnerGuideOpen] = useState(false);
 
-  // Gallery Filter & Lightbox State
   const [activeCategory, setActiveCategory] = useState<GalleryCategory>('All');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  // FAQ Accordion State
   const [openFaqId, setOpenFaqId] = useState<string | null>('faq-location-artists');
 
-  // Booking Concierge Form State
   const [bookingForm, setBookingForm] = useState({
     customerName: '',
     contactMethod: 'WhatsApp',
@@ -687,10 +670,12 @@ export function App() {
     inspirationNotes: '',
   });
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
-  const [preparedInquiry, setPreparedInquiry] = useState<string | null>(null);
-  const [copiedSuccess, setCopiedSuccess] = useState(false);
+  const [isSendingEmail, setIsSendingEmail] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<{
+    type: 'success' | 'error';
+    message: string;
+  } | null>(null);
 
-  // Hero Parallax Scroll Setup
   const heroRef = useRef<HTMLElement | null>(null);
   const { scrollYProgress: heroScrollProgress } = useScroll({
     target: heroRef,
@@ -707,7 +692,6 @@ export function App() {
     prefersReducedMotion ? [1, 1] : [1.03, 1.12]
   );
 
-  // Inject Google Fonts & Document Metadata
   useEffect(() => {
     document.title = 'The Gleam Nails | Custom Nail Art & Studio in Hetauda';
 
@@ -725,7 +709,6 @@ export function App() {
     document.body.style.color = '#F3EEE9';
   }, []);
 
-  // Scroll listener for transparent -> dark glass header transition
   useEffect(() => {
     const onScroll = () => {
       setIsScrolled(window.scrollY > 40);
@@ -735,13 +718,11 @@ export function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Filtered Gallery Items
   const filteredGallery = useMemo(() => {
     if (activeCategory === 'All') return GALLERY_ITEMS;
     return GALLERY_ITEMS.filter((item) => item.category === activeCategory);
   }, [activeCategory]);
 
-  // Lightbox Keyboard Navigation & Body Scroll Lock
   useEffect(() => {
     if (lightboxIndex === null) return;
 
@@ -791,11 +772,38 @@ export function App() {
         ? options.designNote
         : prev.inspirationNotes,
     }));
-    setPreparedInquiry(null);
+    setSubmitStatus(null);
     scrollToSection('contact');
   };
 
-  const handlePrepareBookingInquiry = (e: React.FormEvent) => {
+  const inquirySummaryText = useMemo(() => {
+    return [
+      `Name: ${bookingForm.customerName.trim() || 'Not provided'}`,
+      `Reply Via (${bookingForm.contactMethod}): ${bookingForm.contactHandle.trim() || 'Not provided'}`,
+      `Service: ${bookingForm.preferredService}`,
+      `Preferred Date / Time: ${bookingForm.preferredDate.trim() || 'Flexible'}`,
+      `Studio: Huprachaur, Hetauda-4`,
+      `Notes: ${bookingForm.inspirationNotes.trim() || 'Open to artist recommendation'}`,
+    ].join('\n');
+  }, [bookingForm]);
+
+  const mailtoDirectHref = useMemo(() => {
+    const subject = `The Gleam Nails Booking — ${bookingForm.preferredService}`;
+    return `mailto:${encodeURIComponent(
+      BRAND_CONFIG.contactEmail
+    )}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+      inquirySummaryText
+    )}`;
+  }, [bookingForm.preferredService, inquirySummaryText]);
+
+  const whatsappDirectHref = useMemo(() => {
+    const digits = BRAND_CONFIG.whatsappPhoneNumber.replace(/\D/g, '');
+    const text = `Hi The Gleam Nails!\n\n${inquirySummaryText}`;
+    return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+  }, [inquirySummaryText]);
+
+  // Sends form directly to nitisabajracharya6@gmail.com without manual copy-paste
+  const handleDirectEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const errors: Record<string, string> = {};
 
@@ -807,72 +815,58 @@ export function App() {
         bookingForm.contactMethod === 'Instagram DM'
           ? 'Please enter your Instagram @handle so we can reply.'
           : bookingForm.contactMethod === 'WhatsApp'
-          ? 'Please enter your WhatsApp phone number.'
+          ? 'Please enter your WhatsApp number.'
           : 'Please enter your email address.';
-    }
-    if (!bookingForm.preferredService) {
-      errors.preferredService = 'Please select a service.';
     }
     if (!bookingForm.preferredDate.trim()) {
       errors.preferredDate = 'Please share your preferred date or timeframe.';
     }
 
     setFormErrors(errors);
-    if (Object.keys(errors).length > 0) {
-      return;
-    }
+    if (Object.keys(errors).length > 0) return;
 
-    const formattedSummary = [
-      `THE GLEAM NAILS — Appointment / Press-On Inquiry`,
-      `--------------------------------------------------`,
-      `Name: ${bookingForm.customerName.trim()}`,
-      `Preferred Reply Via (${bookingForm.contactMethod}): ${bookingForm.contactHandle.trim()}`,
-      `Service: ${bookingForm.preferredService}`,
-      `Preferred Date / Timeframe: ${bookingForm.preferredDate.trim()}`,
-      `Studio Location: Huprachaur, Hetauda-4`,
-      `Pricing: Contact us / DM for quote`,
-      `Design Inspiration / Notes: ${
-        bookingForm.inspirationNotes.trim() || 'Open to artist recommendation'
-      }`,
-    ].join('\n');
+    setIsSendingEmail(true);
+    setSubmitStatus(null);
 
-    setPreparedInquiry(formattedSummary);
-    setCopiedSuccess(false);
-  };
-
-  const handleCopyInquiry = async () => {
-    if (!preparedInquiry) return;
     try {
-      await navigator.clipboard.writeText(preparedInquiry);
-      setCopiedSuccess(true);
-      setTimeout(() => setCopiedSuccess(false), 3000);
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${BRAND_CONFIG.contactEmail}`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            _subject: `New Gleam Nails Inquiry: ${bookingForm.preferredService} from ${bookingForm.customerName.trim()}`,
+            Name: bookingForm.customerName.trim(),
+            Preferred_Contact_Method: bookingForm.contactMethod,
+            Client_Contact: bookingForm.contactHandle.trim(),
+            Service: bookingForm.preferredService,
+            Preferred_Date_Time: bookingForm.preferredDate.trim(),
+            Studio_Location: BRAND_CONFIG.studioLocation,
+            Notes: bookingForm.inspirationNotes.trim() || 'None',
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error('Failed to send email');
+      }
+
+      setSubmitStatus({
+        type: 'success',
+        message: `Sent directly to ${BRAND_CONFIG.contactEmail}! We will reach out via ${bookingForm.contactMethod} (${bookingForm.contactHandle.trim()}).`,
+      });
     } catch {
-      setCopiedSuccess(false);
+      setSubmitStatus({
+        type: 'error',
+        message: `Could not send automatically right now. Tap "Open Mail / Gmail App" or "WhatsApp" below to send directly.`,
+      });
+    } finally {
+      setIsSendingEmail(false);
     }
   };
-
-  const whatsappDirectHref = useMemo(() => {
-    const digits = BRAND_CONFIG.whatsappPhoneNumber.replace(/\D/g, '');
-    if (!digits) return null;
-    const text =
-      preparedInquiry ||
-      `Hi The Gleam Nails! I would like to inquire about ${bookingForm.preferredService} in Huprachaur, Hetauda-4.`;
-    return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
-  }, [preparedInquiry, bookingForm.preferredService]);
-
-  const gmailComposeHref = useMemo(() => {
-    const subject = `The Gleam Nails Inquiry — ${bookingForm.preferredService}`;
-    const body =
-      preparedInquiry ||
-      `Hi The Gleam Nails,\n\nI would like to book / ask about ${bookingForm.preferredService} (Huprachaur, Hetauda-4).\n\nName: ${
-        bookingForm.customerName || ''
-      }\nPreferred Date/Time: ${bookingForm.preferredDate || ''}\nNotes: ${
-        bookingForm.inspirationNotes || ''
-      }`;
-    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
-      BRAND_CONFIG.contactEmail
-    )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  }, [preparedInquiry, bookingForm]);
 
   const activeLightboxItem =
     lightboxIndex !== null ? filteredGallery[lightboxIndex] : null;
@@ -1339,7 +1333,7 @@ export function App() {
       <div className="luxury-divider h-[1px] w-full" />
 
       {/* =====================================================================
-          E. BRAND STORY & STUDIO LOCATION ("Made with intention.")
+          E. BRAND STORY & STUDIO LOCATION
       ===================================================================== */}
       <section id="about" className="relative py-24 sm:py-32">
         <RoseBloom
@@ -1385,7 +1379,7 @@ export function App() {
                   Operated by home-based nail technicians{' '}
                   <span className="text-[#D9A1AE]">@nitisaaa.bjr</span> and{' '}
                   <span className="text-[#D9A1AE]">@sayami_nickey</span>. Appointments and
-                  custom handmade press-on orders can be placed via WhatsApp, Gmail,
+                  custom handmade press-on orders can be placed via email, WhatsApp,
                   Instagram, or <strong className="font-normal text-[#F3EEE9]">{BRAND_CONFIG.facebookName}</strong>.
                 </p>
                 <p className="border-l border-[#D9A1AE]/50 pl-4 text-sm italic text-[#F3EEE9]/65">
@@ -1441,14 +1435,13 @@ export function App() {
       <div className="luxury-divider h-[1px] w-full" />
 
       {/* =====================================================================
-          F. BOOKING CONCIERGE (WHATSAPP, GMAIL & INSTAGRAM REDIRECTS)
+          F. DIRECT BOOKING FORM (SENDS DIRECTLY TO EMAIL + MAILTO / WHATSAPP / IG)
       ===================================================================== */}
       <section id="contact" className="relative bg-[#0E0C10] py-24 sm:py-32">
         <RoseBloom className="left-[-8%] top-[15%] h-[440px] w-[440px]" />
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-12">
           <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-12">
-            {/* Left Column: 3-Step Process & Direct Contact Info */}
             <div className="lg:col-span-5">
               <EditorialReveal>
                 <p className="text-[11px] uppercase tracking-[0.3em] text-[#D9A1AE]">
@@ -1458,8 +1451,9 @@ export function App() {
                   Reserve your next set.
                 </h2>
                 <p className="mt-4 text-sm font-light leading-relaxed text-[#F3EEE9]/70">
-                  Fill out your details to prepare your booking message, then send
-                  directly via WhatsApp, Gmail, or Instagram DM. Contact or DM us for
+                  Submit the form to send your details straight to{' '}
+                  <span className="text-[#F3EEE9]">{BRAND_CONFIG.contactEmail}</span>,
+                  or tap Mail App, WhatsApp, or Instagram below. Contact or DM us for
                   pricing.
                 </p>
 
@@ -1477,8 +1471,8 @@ export function App() {
                     },
                     {
                       step: '03',
-                      title: 'Redirect to WhatsApp, Gmail, or IG.',
-                      desc: 'Send your pre-filled inquiry directly to WhatsApp (+977 9748461761), Gmail, or @thegleamnails_.',
+                      title: 'Send directly to our email or chat.',
+                      desc: 'Submitting sends directly to nitisabajracharya6@gmail.com without manual copy-pasting.',
                     },
                   ].map((item) => (
                     <div key={item.step} className="flex gap-5">
@@ -1497,7 +1491,6 @@ export function App() {
                   ))}
                 </div>
 
-                {/* Direct Contact Shortcuts */}
                 <div className="mt-10 space-y-2.5 border border-white/10 bg-[#141216] p-5 text-xs">
                   <p className="text-[11px] uppercase tracking-[0.22em] text-[#D9A1AE]">
                     Direct Studio Contact
@@ -1519,21 +1512,21 @@ export function App() {
               </EditorialReveal>
             </div>
 
-            {/* Right Column: Booking Form & Redirect Buttons */}
             <div className="lg:col-span-7">
               <EditorialReveal delay={0.1}>
                 <div className="border border-white/12 bg-[#141216] p-6 sm:p-10">
                   <div className="border-b border-white/10 pb-5">
                     <h3 className="font-editorial text-2xl font-normal text-[#F3EEE9] sm:text-3xl">
-                      Appointment &amp; Custom Set Inquiry
+                      Book Appointment / Request Quote
                     </h3>
                     <p className="mt-1 text-xs text-[#F3EEE9]/60">
-                      Contact or DM us for pricing. Required fields are marked with *.
+                      Sends directly to {BRAND_CONFIG.contactEmail}. Required fields are
+                      marked with *.
                     </p>
                   </div>
 
                   <form
-                    onSubmit={handlePrepareBookingInquiry}
+                    onSubmit={handleDirectEmailSubmit}
                     noValidate
                     className="mt-6 space-y-5"
                   >
@@ -1585,7 +1578,7 @@ export function App() {
                           className="mt-2 w-full border border-white/15 bg-[#0A090B] px-4 py-3 text-sm text-[#F3EEE9] focus:border-[#D9A1AE] focus:outline-none"
                         >
                           <option value="WhatsApp">WhatsApp</option>
-                          <option value="Gmail">Gmail</option>
+                          <option value="Email">Email</option>
                           <option value="Instagram DM">Instagram DM</option>
                         </select>
                       </div>
@@ -1618,7 +1611,7 @@ export function App() {
                               ? '@yourhandle'
                               : bookingForm.contactMethod === 'WhatsApp'
                               ? '+977 98XXXXXXXX'
-                              : 'you@gmail.com'
+                              : 'you@example.com'
                           }
                           className="mt-2 w-full border border-white/15 bg-[#0A090B] px-4 py-3 text-sm text-[#F3EEE9] placeholder:text-[#F3EEE9]/30 focus:border-[#D9A1AE] focus:outline-none"
                         />
@@ -1709,45 +1702,60 @@ export function App() {
 
                     <button
                       type="submit"
-                      className="w-full border border-[#D9A1AE]/75 bg-[#581C2B] py-4 text-xs uppercase tracking-[0.24em] text-[#F3EEE9] transition-all duration-300 hover:border-[#F3EEE9] hover:bg-[#6D2336]"
+                      disabled={isSendingEmail}
+                      className="w-full border border-[#D9A1AE]/75 bg-[#581C2B] py-4 text-xs uppercase tracking-[0.24em] text-[#F3EEE9] transition-all duration-300 hover:border-[#F3EEE9] hover:bg-[#6D2336] disabled:opacity-60"
                     >
-                      Prepare Booking Message
+                      {isSendingEmail
+                        ? 'Sending to Email...'
+                        : 'Send Booking Directly to Email'}
                     </button>
                   </form>
 
-                  {/* Direct Redirect Buttons Always Accessible */}
+                  {submitStatus && (
+                    <div
+                      className={`mt-6 flex items-start gap-3 border p-4 text-xs leading-relaxed ${
+                        submitStatus.type === 'success'
+                          ? 'border-[#D9A1AE]/60 bg-[#581C2B]/25 text-[#F3EEE9]'
+                          : 'border-red-400/50 bg-red-950/30 text-[#F3EEE9]'
+                      }`}
+                    >
+                      {submitStatus.type === 'success' ? (
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#D9A1AE]" />
+                      ) : (
+                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#D9A1AE]" />
+                      )}
+                      <span>{submitStatus.message}</span>
+                    </div>
+                  )}
+
+                  {/* Native Mail / Gmail App, WhatsApp & Instagram Redirects */}
                   <div className="mt-6 border-t border-white/10 pt-6">
                     <p className="mb-3 text-[11px] uppercase tracking-[0.2em] text-[#D9A1AE]">
-                      Direct Booking &amp; Inquiry Redirects
+                      Or Open Directly in Your App
                     </p>
                     <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                      {whatsappDirectHref && (
-                        <a
-                          href={whatsappDirectHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-2 border border-[#D9A1AE]/70 bg-[#581C2B] px-5 py-3 text-xs uppercase tracking-[0.2em] text-[#F3EEE9] transition hover:bg-[#6D2336]"
-                        >
-                          <MessageSquare className="h-4 w-4 text-[#D9A1AE]" />
-                          <span>WhatsApp ({BRAND_CONFIG.phoneDisplay})</span>
-                        </a>
-                      )}
-
                       <a
-                        href={gmailComposeHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href={mailtoDirectHref}
                         className="inline-flex items-center justify-center gap-2 border border-white/25 bg-[#0A090B] px-5 py-3 text-xs uppercase tracking-[0.2em] text-[#F3EEE9] transition hover:border-[#D9A1AE]"
                       >
                         <Mail className="h-4 w-4 text-[#D9A1AE]" />
-                        <span>Send via Gmail</span>
+                        <span>Open Mail / Gmail App</span>
+                      </a>
+
+                      <a
+                        href={whatsappDirectHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 border border-[#D9A1AE]/70 bg-[#581C2B] px-5 py-3 text-xs uppercase tracking-[0.2em] text-[#F3EEE9] transition hover:bg-[#6D2336]"
+                      >
+                        <MessageSquare className="h-4 w-4 text-[#D9A1AE]" />
+                        <span>WhatsApp ({BRAND_CONFIG.phoneDisplay})</span>
                       </a>
 
                       <a
                         href={BRAND_CONFIG.instagramUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        onClick={handleCopyInquiry}
                         className="inline-flex items-center justify-center gap-2 border border-white/25 bg-[#0A090B] px-5 py-3 text-xs uppercase tracking-[0.2em] text-[#F3EEE9] transition hover:border-[#D9A1AE]"
                       >
                         <Instagram className="h-4 w-4 text-[#D9A1AE]" />
@@ -1756,87 +1764,6 @@ export function App() {
                       </a>
                     </div>
                   </div>
-
-                  {/* Prepared Inquiry Summary */}
-                  <AnimatePresence>
-                    {preparedInquiry && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 12 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 8 }}
-                        className="mt-8 border border-[#D9A1AE]/45 bg-[#0A090B] p-6"
-                      >
-                        <div className="flex items-start gap-3">
-                          <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#D9A1AE]" />
-                          <div>
-                            <p className="text-xs uppercase tracking-[0.2em] text-[#D9A1AE]">
-                              Inquiry Ready to Send
-                            </p>
-                            <p className="mt-1 text-xs leading-relaxed text-[#F3EEE9]/75">
-                              {BRAND_CONFIG.bookingNotice}
-                            </p>
-                          </div>
-                        </div>
-
-                        <pre className="mt-4 overflow-x-auto whitespace-pre-wrap border border-white/10 bg-[#141216] p-4 font-mono text-xs leading-relaxed text-[#F3EEE9]/90">
-                          {preparedInquiry}
-                        </pre>
-
-                        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                          <button
-                            type="button"
-                            onClick={handleCopyInquiry}
-                            className="inline-flex items-center justify-center gap-2 border border-white/20 bg-[#141216] px-5 py-3 text-xs uppercase tracking-[0.2em] text-[#F3EEE9] transition hover:border-[#D9A1AE]"
-                          >
-                            {copiedSuccess ? (
-                              <>
-                                <Check className="h-4 w-4 text-[#D9A1AE]" />
-                                <span>Copied to Clipboard</span>
-                              </>
-                            ) : (
-                              <>
-                                <Copy className="h-4 w-4 text-[#D9A1AE]" />
-                                <span>Copy Message</span>
-                              </>
-                            )}
-                          </button>
-
-                          {whatsappDirectHref && (
-                            <a
-                              href={whatsappDirectHref}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center justify-center gap-2 border border-[#D9A1AE]/70 bg-[#581C2B] px-5 py-3 text-xs uppercase tracking-[0.2em] text-[#F3EEE9] transition hover:bg-[#6D2336]"
-                            >
-                              <MessageSquare className="h-4 w-4" />
-                              <span>Open WhatsApp with Message</span>
-                            </a>
-                          )}
-
-                          <a
-                            href={gmailComposeHref}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-2 border border-white/25 bg-[#141216] px-5 py-3 text-xs uppercase tracking-[0.2em] text-[#F3EEE9] transition hover:border-[#D9A1AE]"
-                          >
-                            <Mail className="h-4 w-4 text-[#D9A1AE]" />
-                            <span>Open Gmail Compose</span>
-                          </a>
-
-                          <a
-                            href={BRAND_CONFIG.instagramUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={handleCopyInquiry}
-                            className="inline-flex items-center justify-center gap-2 border border-white/25 bg-[#141216] px-5 py-3 text-xs uppercase tracking-[0.2em] text-[#F3EEE9] transition hover:border-[#D9A1AE]"
-                          >
-                            <Instagram className="h-4 w-4 text-[#D9A1AE]" />
-                            <span>Copy &amp; Open Instagram</span>
-                          </a>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
                 </div>
               </EditorialReveal>
             </div>
@@ -2102,7 +2029,7 @@ export function App() {
                     Phone / WhatsApp
                   </span>
                   <a
-                    href={whatsappDirectHref || '#contact'}
+                    href={whatsappDirectHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-[#F3EEE9]/85 hover:text-[#D9A1AE]"
@@ -2115,9 +2042,7 @@ export function App() {
                     Work Email
                   </span>
                   <a
-                    href={gmailComposeHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={mailtoDirectHref}
                     className="break-all text-[#F3EEE9]/85 hover:text-[#D9A1AE]"
                   >
                     {BRAND_CONFIG.contactEmail}
