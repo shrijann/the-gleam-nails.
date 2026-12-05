@@ -17,7 +17,6 @@ import {
   Copy,
   Sparkles,
   Menu,
-  SlidersHorizontal,
   ExternalLink,
   AlertCircle,
   BookOpen,
