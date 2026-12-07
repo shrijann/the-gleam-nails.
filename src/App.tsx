@@ -47,6 +47,9 @@ const Instagram = ({ size = 16, className = '' }: { size?: number; className?: s
  * 1. BRAND CONFIGURATION & CUSTOMIZATION
  * ============================================================================
  */
+// Get your free key at https://web3forms.com using nitisabajracharya6@gmail.com
+const WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY_HERE';
+
 const BRAND_CONFIG = {
   name: 'THE GLEAM NAILS',
   shortMonogram: 'TG',
@@ -54,6 +57,7 @@ const BRAND_CONFIG = {
   instagramHandle: '@thegleamnails_',
   instagramUrl: 'https://www.instagram.com/thegleamnails_/',
   facebookName: 'Thegleamnails on Facebook',
+  facebookUrl: 'https://www.facebook.com/profile.php?id=61583214448503&locale=fy_NL#',
   artists: ['@nitisaaa.bjr', '@sayami_nickey'],
   whatsappPhoneNumber: '9779748461761',
   phoneDisplay: '+977 9748461761',
@@ -410,7 +414,7 @@ const FAQ_ITEMS: FAQItem[] = [
     id: 'faq-pricing',
     question: 'How do I check prices for a set or press-on order?',
     answer:
-      'Because every design varies by nail length, shape, 3D details, and customization, please contact us or DM us on Instagram, WhatsApp, Facebook, or Gmail with your design idea for pricing.',
+      'Because every design varies by nail length, shape, 3D details, and customization, please contact us or DM us on Instagram, WhatsApp, Facebook (Thegleamnails on Facebook: https://www.facebook.com/profile.php?id=61583214448503&locale=fy_NL#), or Gmail with your design idea for pricing.',
   },
   {
     id: 'faq-duration',
@@ -618,10 +622,10 @@ const OwnerGuideModal: React.FC<OwnerGuideModalProps> = ({ isOpen, onClose }) =>
             <div className="mt-6 space-y-6 text-sm leading-relaxed text-[#F3EEE9]/80">
               <section>
                 <h3 className="font-serif text-lg text-[#F3EEE9]">
-                  1. First-Time Email Activation for {BRAND_CONFIG.contactEmail}
+                  1. Web3Forms Key for {BRAND_CONFIG.contactEmail}
                 </h3>
                 <p className="mt-1">
-                  Booking form submissions send directly to <code className="text-[#D9A1AE]">{BRAND_CONFIG.contactEmail}</code> via FormSubmit. Submit one test booking from your live site and click the activation link sent to <code className="text-[#D9A1AE]">{BRAND_CONFIG.contactEmail}</code> so future inquiries arrive automatically.
+                  Get a free Access Key at <code className="text-[#D9A1AE]">web3forms.com</code> using <code className="text-[#D9A1AE]">{BRAND_CONFIG.contactEmail}</code> and paste it into <code className="text-[#D9A1AE]">WEB3FORMS_ACCESS_KEY</code> at the top of <code className="text-[#D9A1AE]">src/App.tsx</code>.
                 </p>
               </section>
 
@@ -631,7 +635,7 @@ const OwnerGuideModal: React.FC<OwnerGuideModalProps> = ({ isOpen, onClose }) =>
                 </h3>
                 <pre className="mt-2 overflow-x-auto border border-white/10 bg-[#0A090B] p-4 font-mono text-xs text-[#D9A1AE]">
 {`git add .
-git commit -m "Update studio map link"
+git commit -m "Add Facebook page link"
 git push`}
                 </pre>
               </section>
@@ -827,29 +831,31 @@ export function App() {
     setSubmitStatus(null);
 
     try {
-      const response = await fetch(
-        `https://formsubmit.co/ajax/${BRAND_CONFIG.contactEmail}`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
-            _subject: `New Gleam Nails Inquiry: ${bookingForm.preferredService} from ${bookingForm.customerName.trim()}`,
-            Name: bookingForm.customerName.trim(),
-            Preferred_Contact_Method: bookingForm.contactMethod,
-            Client_Contact: bookingForm.contactHandle.trim(),
-            Service: bookingForm.preferredService,
-            Preferred_Date_Time: bookingForm.preferredDate.trim(),
-            Studio_Location: BRAND_CONFIG.studioLocation,
-            Notes: bookingForm.inspirationNotes.trim() || 'None',
-          }),
-        }
-      );
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          to: BRAND_CONFIG.contactEmail,
+          subject: `New Gleam Nails Inquiry: ${bookingForm.preferredService} from ${bookingForm.customerName.trim()}`,
+          from_name: bookingForm.customerName.trim(),
+          Name: bookingForm.customerName.trim(),
+          Preferred_Contact_Method: bookingForm.contactMethod,
+          Client_Contact: bookingForm.contactHandle.trim(),
+          Service: bookingForm.preferredService,
+          Preferred_Date_Time: bookingForm.preferredDate.trim(),
+          Studio_Location: BRAND_CONFIG.studioLocation,
+          Notes: bookingForm.inspirationNotes.trim() || 'None',
+        }),
+      });
 
-      if (!response.ok) {
-        throw new Error('Failed to send email');
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || 'Failed to send email');
       }
 
       setSubmitStatus({
@@ -859,7 +865,8 @@ export function App() {
     } catch {
       setSubmitStatus({
         type: 'error',
-        message: `Could not send automatically right now. Tap "Open Mail / Gmail App" or "WhatsApp" below to send directly.`,
+        message:
+          'Could not send automatically right now. Tap "Open Mail / Gmail App" or "WhatsApp" below to send directly.',
       });
     } finally {
       setIsSendingEmail(false);
@@ -1378,7 +1385,16 @@ export function App() {
                   <span className="text-[#D9A1AE]">@nitisaaa.bjr</span> and{' '}
                   <span className="text-[#D9A1AE]">@sayami_nickey</span>. Appointments and
                   custom handmade press-on orders can be placed via email, WhatsApp,
-                  Instagram, or <strong className="font-normal text-[#F3EEE9]">{BRAND_CONFIG.facebookName}</strong>.
+                  Instagram, or{' '}
+                  <a
+                    href={BRAND_CONFIG.facebookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-normal text-[#F3EEE9] underline decoration-[#D9A1AE]/60 underline-offset-4 hover:text-[#D9A1AE]"
+                  >
+                    {BRAND_CONFIG.facebookName}
+                  </a>
+                  .
                 </p>
                 <p className="border-l border-[#D9A1AE]/50 pl-4 text-sm italic text-[#F3EEE9]/65">
                   Need pricing or session details? Contact us or DM us—and if a design or
@@ -1396,6 +1412,16 @@ export function App() {
                   <MapPin className="h-4 w-4 text-[#D9A1AE]" />
                   <span>Open Studio Location on Maps</span>
                   <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+
+                <a
+                  href={BRAND_CONFIG.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 border border-white/20 bg-[#141216] px-6 py-3 text-xs uppercase tracking-[0.2em] text-[#F3EEE9] transition hover:border-[#D9A1AE]"
+                >
+                  <span>{BRAND_CONFIG.facebookName}</span>
+                  <ExternalLink className="h-3.5 w-3.5 text-[#D9A1AE]" />
                 </a>
               </div>
 
@@ -1433,7 +1459,7 @@ export function App() {
       <div className="luxury-divider h-[1px] w-full" />
 
       {/* =====================================================================
-          F. DIRECT BOOKING FORM (SENDS DIRECTLY TO EMAIL + MAILTO / WHATSAPP / IG)
+          F. DIRECT BOOKING FORM (SENDS DIRECTLY TO EMAIL + MAILTO / WHATSAPP / IG / FB)
       ===================================================================== */}
       <section id="contact" className="relative bg-[#0E0C10] py-24 sm:py-32">
         <RoseBloom className="left-[-8%] top-[15%] h-[440px] w-[440px]" />
@@ -1451,8 +1477,8 @@ export function App() {
                 <p className="mt-4 text-sm font-light leading-relaxed text-[#F3EEE9]/70">
                   Submit the form to send your details straight to{' '}
                   <span className="text-[#F3EEE9]">{BRAND_CONFIG.contactEmail}</span>,
-                  or tap Mail App, WhatsApp, or Instagram below. Contact or DM us for
-                  pricing.
+                  or tap Mail App, WhatsApp, Instagram, or Facebook below. Contact or DM
+                  us for pricing.
                 </p>
 
                 <div className="mt-10 space-y-8 border-t border-white/10 pt-8">
@@ -1503,8 +1529,24 @@ export function App() {
                     <strong>Email:</strong> {BRAND_CONFIG.contactEmail}
                   </p>
                   <p className="text-[#F3EEE9]/80">
-                    <strong>Social:</strong> {BRAND_CONFIG.instagramHandle} &bull;{' '}
-                    {BRAND_CONFIG.facebookName}
+                    <strong>Social:</strong>{' '}
+                    <a
+                      href={BRAND_CONFIG.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-[#D9A1AE]/50 underline-offset-4 hover:text-[#D9A1AE]"
+                    >
+                      {BRAND_CONFIG.instagramHandle}
+                    </a>{' '}
+                    &bull;{' '}
+                    <a
+                      href={BRAND_CONFIG.facebookUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-[#D9A1AE]/50 underline-offset-4 hover:text-[#D9A1AE]"
+                    >
+                      {BRAND_CONFIG.facebookName}
+                    </a>
                   </p>
                 </div>
               </EditorialReveal>
@@ -1726,7 +1768,7 @@ export function App() {
                     </div>
                   )}
 
-                  {/* Native Mail / Gmail App, WhatsApp & Instagram Redirects */}
+                  {/* Native Mail / Gmail App, WhatsApp, Instagram & Facebook Redirects */}
                   <div className="mt-6 border-t border-white/10 pt-6">
                     <p className="mb-3 text-[11px] uppercase tracking-[0.2em] text-[#D9A1AE]">
                       Or Open Directly in Your App
@@ -1759,6 +1801,16 @@ export function App() {
                         <Instagram className="h-4 w-4 text-[#D9A1AE]" />
                         <span>DM on Instagram</span>
                         <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+
+                      <a
+                        href={BRAND_CONFIG.facebookUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 border border-white/25 bg-[#0A090B] px-5 py-3 text-xs uppercase tracking-[0.2em] text-[#F3EEE9] transition hover:border-[#D9A1AE]"
+                      >
+                        <span>{BRAND_CONFIG.facebookName}</span>
+                        <ExternalLink className="h-3.5 w-3.5 text-[#D9A1AE]" />
                       </a>
                     </div>
                   </div>
@@ -1980,6 +2032,15 @@ export function App() {
                   <MapPin className="h-4 w-4 text-[#D9A1AE]" />
                   <span>Google Maps</span>
                 </a>
+                <a
+                  href={BRAND_CONFIG.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 border border-white/15 px-5 py-3 text-xs uppercase tracking-[0.2em] text-[#F3EEE9]/80 transition hover:border-[#D9A1AE] hover:text-[#F3EEE9]"
+                >
+                  <span>Facebook</span>
+                  <ExternalLink className="h-3.5 w-3.5 text-[#D9A1AE]" />
+                </a>
               </div>
             </div>
 
@@ -2052,7 +2113,23 @@ export function App() {
                   </span>
                   <span>
                     {BRAND_CONFIG.artists.join(' & ')} &bull;{' '}
-                    {BRAND_CONFIG.instagramHandle} &bull; {BRAND_CONFIG.facebookName}
+                    <a
+                      href={BRAND_CONFIG.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-[#D9A1AE]/40 underline-offset-2 hover:text-[#D9A1AE]"
+                    >
+                      {BRAND_CONFIG.instagramHandle}
+                    </a>{' '}
+                    &bull;{' '}
+                    <a
+                      href={BRAND_CONFIG.facebookUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-[#D9A1AE]/40 underline-offset-2 hover:text-[#D9A1AE]"
+                    >
+                      {BRAND_CONFIG.facebookName}
+                    </a>
                   </span>
                 </li>
               </ul>
