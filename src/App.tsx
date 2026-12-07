@@ -47,8 +47,7 @@ const Instagram = ({ size = 16, className = '' }: { size?: number; className?: s
  * 1. BRAND CONFIGURATION & CUSTOMIZATION
  * ============================================================================
  */
-// Get your free key at https://web3forms.com using nitisabajracharya@gmail.com
-const WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY_HERE';
+const WEB3FORMS_ACCESS_KEY = 'b29ccb91-9320-4e2f-9f16-2460f550f3bc';
 
 const BRAND_CONFIG = {
   name: 'THE GLEAM NAILS',
@@ -638,10 +637,10 @@ const OwnerGuideModal: React.FC<OwnerGuideModalProps> = ({ isOpen, onClose }) =>
             <div className="mt-6 space-y-6 text-sm leading-relaxed text-[#F3EEE9]/80">
               <section>
                 <h3 className="font-serif text-lg text-[#F3EEE9]">
-                  1. Web3Forms Key for {BRAND_CONFIG.contactEmail}
+                  1. Web3Forms Connected to {BRAND_CONFIG.contactEmail}
                 </h3>
                 <p className="mt-1">
-                  Get a free Access Key at <code className="text-[#D9A1AE]">web3forms.com</code> using <code className="text-[#D9A1AE]">{BRAND_CONFIG.contactEmail}</code> and paste it into <code className="text-[#D9A1AE]">WEB3FORMS_ACCESS_KEY</code> at the top of <code className="text-[#D9A1AE]">src/App.tsx</code>.
+                  Your Web3Forms access key is configured in <code className="text-[#D9A1AE]">WEB3FORMS_ACCESS_KEY</code> at the top of <code className="text-[#D9A1AE]">src/App.tsx</code>.
                 </p>
               </section>
 
