@@ -47,7 +47,7 @@ const Instagram = ({ size = 16, className = '' }: { size?: number; className?: s
  * 1. BRAND CONFIGURATION & CUSTOMIZATION
  * ============================================================================
  */
-// Get your free key at https://web3forms.com using nitisabajracharya6@gmail.com
+// Get your free key at https://web3forms.com using nitisabajracharya@gmail.com
 const WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY_HERE';
 
 const BRAND_CONFIG = {
@@ -61,7 +61,7 @@ const BRAND_CONFIG = {
   artists: ['@nitisaaa.bjr', '@sayami_nickey'],
   whatsappPhoneNumber: '9779748461761',
   phoneDisplay: '+977 9748461761',
-  contactEmail: 'nitisabajracharya6@gmail.com',
+  contactEmail: 'nitisabajracharya@gmail.com',
   studioLocation: 'Huprachaur, Hetauda-4, Nepal (Home-Based Nail Studio)',
   mapsUrl: 'https://maps.app.goo.gl/zRiNecYdC6tdrb7S7',
   studioHours: 'By Appointment • Flexible timing depending on design & prep',
@@ -392,6 +392,14 @@ const TESTIMONIALS_PLACEHOLDERS: TestimonialPlaceholder[] = [
     clientAttribution: 'Client Story Reply • Instagram',
     serviceTag: 'Editorial Nail Art',
   },
+  {
+    id: 'review-05',
+    label: 'Verified Client',
+    quote:
+      '“Just received my press-on nails and they are honestly so pretty—the design, little details, and quality look even better in person. Definitely ordering again!”',
+    clientAttribution: '@mokschhyada_ • Instagram DM',
+    serviceTag: 'Custom Press-On Nails',
+  },
 ];
 
 /**
@@ -422,7 +430,7 @@ const FAQ_ITEMS: FAQItem[] = [
     id: 'faq-pricing',
     question: 'How do I check prices for a set or press-on order?',
     answer:
-      'Because every design varies by nail length, shape, 3D details, and customization, please contact us or DM us on Instagram, WhatsApp, Facebook (Thegleamnails on Facebook: https://www.facebook.com/profile.php?id=61583214448503&locale=fy_NL#), or Gmail with your design idea for pricing.',
+      'Because every design varies by nail length, shape, 3D details, and customization, please contact us or DM us on Instagram, WhatsApp, Facebook (Thegleamnails on Facebook: https://www.facebook.com/profile.php?id=61583214448503&locale=fy_NL#), or Gmail (nitisabajracharya@gmail.com) with your design idea for pricing.',
   },
   {
     id: 'faq-duration',
@@ -434,7 +442,7 @@ const FAQ_ITEMS: FAQItem[] = [
     id: 'faq-booking',
     question: 'How do I book an appointment or order custom press-ons?',
     answer:
-      'Submit the booking form to send your details directly to nitisabajracharya6@gmail.com, or tap Mail App / WhatsApp (+977 9748461761) / Instagram (@thegleamnails_) / Thegleamnails on Facebook.',
+      'Submit the booking form to send your details directly to nitisabajracharya@gmail.com, or tap Mail / Gmail App / WhatsApp (+977 9748461761) / Instagram (@thegleamnails_) / Thegleamnails on Facebook.',
   },
   {
     id: 'faq-aftercare',
@@ -643,7 +651,7 @@ const OwnerGuideModal: React.FC<OwnerGuideModalProps> = ({ isOpen, onClose }) =>
                 </h3>
                 <pre className="mt-2 overflow-x-auto border border-white/10 bg-[#0A090B] p-4 font-mono text-xs text-[#D9A1AE]">
 {`git add .
-git commit -m "Add real client feedback and Facebook link"
+git commit -m "Update contact email and add client feedback"
 git push`}
                 </pre>
               </section>
@@ -798,13 +806,16 @@ export function App() {
     ].join('\n');
   }, [bookingForm]);
 
-  const mailtoDirectHref = useMemo(() => {
+  const gmailComposeHref = useMemo(() => {
     const subject = `The Gleam Nails Booking — ${bookingForm.preferredService}`;
-    return `mailto:${encodeURIComponent(
-      BRAND_CONFIG.contactEmail
-    )}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
-      inquirySummaryText
-    )}`;
+    const params = new URLSearchParams({
+      view: 'cm',
+      fs: '1',
+      to: BRAND_CONFIG.contactEmail,
+      su: subject,
+      body: inquirySummaryText,
+    });
+    return `https://mail.google.com/mail/?${params.toString()}`;
   }, [bookingForm.preferredService, inquirySummaryText]);
 
   const whatsappDirectHref = useMemo(() => {
@@ -1467,7 +1478,7 @@ export function App() {
       <div className="luxury-divider h-[1px] w-full" />
 
       {/* =====================================================================
-          F. DIRECT BOOKING FORM (SENDS DIRECTLY TO EMAIL + MAILTO / WHATSAPP / IG / FB)
+          F. DIRECT BOOKING FORM (SENDS DIRECTLY TO EMAIL + GMAIL / WHATSAPP / IG / FB)
       ===================================================================== */}
       <section id="contact" className="relative bg-[#0E0C10] py-24 sm:py-32">
         <RoseBloom className="left-[-8%] top-[15%] h-[440px] w-[440px]" />
@@ -1485,7 +1496,7 @@ export function App() {
                 <p className="mt-4 text-sm font-light leading-relaxed text-[#F3EEE9]/70">
                   Submit the form to send your details straight to{' '}
                   <span className="text-[#F3EEE9]">{BRAND_CONFIG.contactEmail}</span>,
-                  or tap Mail App, WhatsApp, Instagram, or Facebook below. Contact or DM
+                  or tap Gmail, WhatsApp, Instagram, or Facebook below. Contact or DM
                   us for pricing.
                 </p>
 
@@ -1504,7 +1515,7 @@ export function App() {
                     {
                       step: '03',
                       title: 'Send directly to our email or chat.',
-                      desc: 'Submitting sends directly to nitisabajracharya6@gmail.com without manual copy-pasting.',
+                      desc: `Submitting sends directly to ${BRAND_CONFIG.contactEmail} without manual copy-pasting.`,
                     },
                   ].map((item) => (
                     <div key={item.step} className="flex gap-5">
@@ -1776,18 +1787,21 @@ export function App() {
                     </div>
                   )}
 
-                  {/* Native Mail / Gmail App, WhatsApp, Instagram & Facebook Redirects */}
+                  {/* Gmail Compose, WhatsApp, Instagram & Facebook Redirects */}
                   <div className="mt-6 border-t border-white/10 pt-6">
                     <p className="mb-3 text-[11px] uppercase tracking-[0.2em] text-[#D9A1AE]">
                       Or Open Directly in Your App
                     </p>
                     <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                       <a
-                        href={mailtoDirectHref}
+                        href={gmailComposeHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="inline-flex items-center justify-center gap-2 border border-white/25 bg-[#0A090B] px-5 py-3 text-xs uppercase tracking-[0.2em] text-[#F3EEE9] transition hover:border-[#D9A1AE]"
                       >
                         <Mail className="h-4 w-4 text-[#D9A1AE]" />
                         <span>Open Mail / Gmail App</span>
+                        <ExternalLink className="h-3.5 w-3.5 text-[#D9A1AE]" />
                       </a>
 
                       <a
@@ -1852,7 +1866,7 @@ export function App() {
             </div>
           </EditorialReveal>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {TESTIMONIALS_PLACEHOLDERS.map((item, idx) => (
               <EditorialReveal
                 key={item.id}
@@ -2109,7 +2123,9 @@ export function App() {
                     Work Email
                   </span>
                   <a
-                    href={mailtoDirectHref}
+                    href={gmailComposeHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="break-all text-[#F3EEE9]/85 hover:text-[#D9A1AE]"
                   >
                     {BRAND_CONFIG.contactEmail}
