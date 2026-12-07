@@ -348,7 +348,7 @@ const SERVICES_DATA: ServiceItem[] = [
 
 /**
  * ============================================================================
- * 4. STRUCTURED DATA: TESTIMONIALS
+ * 4. STRUCTURED DATA: TESTIMONIALS (REAL CLIENT FEEDBACK)
  * ============================================================================
  */
 interface TestimonialPlaceholder {
@@ -361,28 +361,36 @@ interface TestimonialPlaceholder {
 
 const TESTIMONIALS_PLACEHOLDERS: TestimonialPlaceholder[] = [
   {
-    id: 'review-slot-01',
-    label: 'Client Note Slot 01',
+    id: 'review-01',
+    label: 'Verified Client',
     quote:
-      '“[Replace with verified client feedback from Hetauda or custom press-on orders highlighting shape, prep, and retention.]”',
-    clientAttribution: '[Client Name / Handle — Replace with Real Review]',
-    serviceTag: 'Soft Gel-X & 3D Art',
+      '“Loved your work! You did such an amazing job with my nails—I am definitely coming back for my next set.”',
+    clientAttribution: '@sitshhh_shrestha • Instagram DM',
+    serviceTag: 'Studio Nail Set',
   },
   {
-    id: 'review-slot-02',
-    label: 'Client Note Slot 02',
+    id: 'review-02',
+    label: 'Verified Client',
     quote:
-      '“[Replace with genuine client note about custom handmade press-on sizing, packaging, or event nails.]”',
-    clientAttribution: '[Client Name / Handle — Replace with Real Review]',
-    serviceTag: 'Custom Handmade Press-On Set',
+      '“My set arrived safely and I absolutely love how my nails turned out—can’t wait to come back again.”',
+    clientAttribution: 'Aash (@mahat2194) • Instagram DM',
+    serviceTag: 'Custom Nail Set',
   },
   {
-    id: 'review-slot-03',
-    label: 'Client Note Slot 03',
+    id: 'review-03',
+    label: 'Verified Client',
     quote:
-      '“[Replace with authentic client testimonial regarding the home-based studio in Huprachaur, Hetauda-4.]”',
-    clientAttribution: '[Client Name / Handle — Replace with Real Review]',
-    serviceTag: 'Hard Gel & Toe Extensions',
+      '“Everyone has been complimenting my nails—thank you so much for crafting such a gorgeous set.”',
+    clientAttribution: 'Manisha Gupta • Messenger',
+    serviceTag: 'Custom Press-On & Art',
+  },
+  {
+    id: 'review-04',
+    label: 'Verified Client',
+    quote:
+      '“My nails have been getting so many compliments—every detail looks so clean and eye-catching.”',
+    clientAttribution: 'Client Story Reply • Instagram',
+    serviceTag: 'Editorial Nail Art',
   },
 ];
 
@@ -635,7 +643,7 @@ const OwnerGuideModal: React.FC<OwnerGuideModalProps> = ({ isOpen, onClose }) =>
                 </h3>
                 <pre className="mt-2 overflow-x-auto border border-white/10 bg-[#0A090B] p-4 font-mono text-xs text-[#D9A1AE]">
 {`git add .
-git commit -m "Add Facebook page link"
+git commit -m "Add real client feedback and Facebook link"
 git push`}
                 </pre>
               </section>
@@ -1839,12 +1847,12 @@ export function App() {
                 </h2>
               </div>
               <p className="text-xs uppercase tracking-[0.2em] text-[#F3EEE9]/45">
-                [Editable Client Review Slots]
+                Real Messages from Clients
               </p>
             </div>
           </EditorialReveal>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {TESTIMONIALS_PLACEHOLDERS.map((item, idx) => (
               <EditorialReveal
                 key={item.id}
