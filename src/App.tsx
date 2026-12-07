@@ -59,7 +59,7 @@ const BRAND_CONFIG = {
   phoneDisplay: '+977 9748461761',
   contactEmail: 'nitisabajracharya6@gmail.com',
   studioLocation: 'Huprachaur, Hetauda-4, Nepal (Home-Based Nail Studio)',
-  mapsUrl: 'https://maps.app.goo.gl/6hCHLSXurprY9CLr6',
+  mapsUrl: 'https://maps.app.goo.gl/zRiNecYdC6tdrb7S7',
   studioHours: 'By Appointment • Flexible timing depending on design & prep',
   pricingNote: 'Contact us or DM us for exact pricing based on length, shape & design.',
   durationNote:
@@ -398,7 +398,7 @@ const FAQ_ITEMS: FAQItem[] = [
     id: 'faq-location-artists',
     question: 'Where is The Gleam Nails located and who are the artists?',
     answer:
-      'The Gleam Nails is a home-based nail studio located in Huprachaur, Hetauda-4, Nepal (Google Maps: https://maps.app.goo.gl/6hCHLSXurprY9CLr6). It is operated by home-based nail technicians @nitisaaa.bjr and @sayami_nickey.',
+      'The Gleam Nails is a home-based nail studio located in Huprachaur, Hetauda-4, Nepal (Google Maps: https://maps.app.goo.gl/zRiNecYdC6tdrb7S7). It is operated by home-based nail technicians @nitisaaa.bjr and @sayami_nickey.',
   },
   {
     id: 'faq-services',
@@ -631,7 +631,7 @@ const OwnerGuideModal: React.FC<OwnerGuideModalProps> = ({ isOpen, onClose }) =>
                 </h3>
                 <pre className="mt-2 overflow-x-auto border border-white/10 bg-[#0A090B] p-4 font-mono text-xs text-[#D9A1AE]">
 {`git add .
-git commit -m "Direct email booking & mailto fix"
+git commit -m "Update studio map link"
 git push`}
                 </pre>
               </section>
@@ -801,7 +801,6 @@ export function App() {
     return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
   }, [inquirySummaryText]);
 
-  // Sends form directly to nitisabajracharya6@gmail.com without manual copy-paste
   const handleDirectEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const errors: Record<string, string> = {};
