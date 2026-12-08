@@ -441,7 +441,7 @@ const FAQ_ITEMS: FAQItem[] = [
     id: 'faq-booking',
     question: 'How do I book an appointment or order custom press-ons?',
     answer:
-      'Submit the booking form to send your details directly to nitisabajracharya@gmail.com, or tap Mail / Gmail App / WhatsApp (+977 9748461761) / Instagram (@thegleamnails_) / Thegleamnails on Facebook.',
+      'Submit the booking form to send via Email, open WhatsApp with your pre-filled details, or copy your message and open Instagram DM (@thegleamnails_), or tap Gmail / WhatsApp / Instagram / Facebook below.',
   },
   {
     id: 'faq-aftercare',
@@ -650,7 +650,7 @@ const OwnerGuideModal: React.FC<OwnerGuideModalProps> = ({ isOpen, onClose }) =>
                 </h3>
                 <pre className="mt-2 overflow-x-auto border border-white/10 bg-[#0A090B] p-4 font-mono text-xs text-[#D9A1AE]">
 {`git add .
-git commit -m "Update contact email and add client feedback"
+git commit -m "Route Email, WhatsApp, and Instagram DM submissions"
 git push`}
                 </pre>
               </section>
@@ -681,7 +681,7 @@ export function App() {
 
   const [bookingForm, setBookingForm] = useState({
     customerName: '',
-    contactMethod: 'WhatsApp',
+    contactMethod: 'Email',
     contactHandle: '',
     preferredService: SERVICES_DATA[0].name,
     preferredDate: '',
@@ -823,7 +823,18 @@ export function App() {
     return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
   }, [inquirySummaryText]);
 
-  const handleDirectEmailSubmit = async (e: React.FormEvent) => {
+  const submitButtonLabel = useMemo(() => {
+    if (isSendingEmail) return 'Sending to Email...';
+    if (bookingForm.contactMethod === 'WhatsApp') {
+      return 'Send Booking via WhatsApp';
+    }
+    if (bookingForm.contactMethod === 'Instagram DM') {
+      return 'Copy Message & Open Instagram DM';
+    }
+    return 'Send Booking Directly to Email';
+  }, [bookingForm.contactMethod, isSendingEmail]);
+
+  const handleBookingSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const errors: Record<string, string> = {};
 
@@ -845,8 +856,36 @@ export function App() {
     setFormErrors(errors);
     if (Object.keys(errors).length > 0) return;
 
-    setIsSendingEmail(true);
     setSubmitStatus(null);
+
+    if (bookingForm.contactMethod === 'WhatsApp') {
+      window.open(whatsappDirectHref, '_blank', 'noopener,noreferrer');
+      setSubmitStatus({
+        type: 'success',
+        message: `Opened WhatsApp (${BRAND_CONFIG.phoneDisplay}) with your booking details pre-filled. If a pop-up was blocked, tap the WhatsApp button below.`,
+      });
+      return;
+    }
+
+    if (bookingForm.contactMethod === 'Instagram DM') {
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(inquirySummaryText);
+        copied = true;
+      } catch {
+        copied = false;
+      }
+      window.open(BRAND_CONFIG.instagramUrl, '_blank', 'noopener,noreferrer');
+      setSubmitStatus({
+        type: 'success',
+        message: copied
+          ? `Opened ${BRAND_CONFIG.instagramHandle} and copied your booking details to your clipboard—paste (Ctrl+V / paste) into DM to send!`
+          : `Opened ${BRAND_CONFIG.instagramHandle}. Copy the details from your form and paste them into Instagram DM to send.`,
+      });
+      return;
+    }
+
+    setIsSendingEmail(true);
 
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
@@ -1477,7 +1516,7 @@ export function App() {
       <div className="luxury-divider h-[1px] w-full" />
 
       {/* =====================================================================
-          F. DIRECT BOOKING FORM (SENDS DIRECTLY TO EMAIL + GMAIL / WHATSAPP / IG / FB)
+          F. DIRECT BOOKING FORM (EMAIL, WHATSAPP & INSTAGRAM DM)
       ===================================================================== */}
       <section id="contact" className="relative bg-[#0E0C10] py-24 sm:py-32">
         <RoseBloom className="left-[-8%] top-[15%] h-[440px] w-[440px]" />
@@ -1493,10 +1532,11 @@ export function App() {
                   Reserve your next set.
                 </h2>
                 <p className="mt-4 text-sm font-light leading-relaxed text-[#F3EEE9]/70">
-                  Submit the form to send your details straight to{' '}
+                  Choose Email to send straight to{' '}
                   <span className="text-[#F3EEE9]">{BRAND_CONFIG.contactEmail}</span>,
-                  or tap Gmail, WhatsApp, Instagram, or Facebook below. Contact or DM
-                  us for pricing.
+                  WhatsApp to open a pre-filled chat, or Instagram DM to copy your
+                  details and open {BRAND_CONFIG.instagramHandle}. Contact or DM us
+                  for pricing.
                 </p>
 
                 <div className="mt-10 space-y-8 border-t border-white/10 pt-8">
@@ -1513,8 +1553,8 @@ export function App() {
                     },
                     {
                       step: '03',
-                      title: 'Send directly to our email or chat.',
-                      desc: `Submitting sends directly to ${BRAND_CONFIG.contactEmail} without manual copy-pasting.`,
+                      title: 'Send via Email, WhatsApp, or Instagram.',
+                      desc: 'Email sends straight to Gmail, WhatsApp opens with your text ready, and Instagram copies your message so you can paste & DM.',
                     },
                   ].map((item) => (
                     <div key={item.step} className="flex gap-5">
@@ -1578,13 +1618,13 @@ export function App() {
                       Book Appointment / Request Quote
                     </h3>
                     <p className="mt-1 text-xs text-[#F3EEE9]/60">
-                      Sends directly to {BRAND_CONFIG.contactEmail}. Required fields are
-                      marked with *.
+                      Email sends directly to {BRAND_CONFIG.contactEmail}; WhatsApp &amp;
+                      Instagram DM open your chosen app. Required fields are marked with *.
                     </p>
                   </div>
 
                   <form
-                    onSubmit={handleDirectEmailSubmit}
+                    onSubmit={handleBookingSubmit}
                     noValidate
                     className="mt-6 space-y-5"
                   >
@@ -1627,16 +1667,17 @@ export function App() {
                         <select
                           id="contactMethod"
                           value={bookingForm.contactMethod}
-                          onChange={(e) =>
+                          onChange={(e) => {
+                            setSubmitStatus(null);
                             setBookingForm({
                               ...bookingForm,
                               contactMethod: e.target.value,
-                            })
-                          }
+                            });
+                          }}
                           className="mt-2 w-full border border-white/15 bg-[#0A090B] px-4 py-3 text-sm text-[#F3EEE9] focus:border-[#D9A1AE] focus:outline-none"
                         >
-                          <option value="WhatsApp">WhatsApp</option>
                           <option value="Email">Email</option>
+                          <option value="WhatsApp">WhatsApp</option>
                           <option value="Instagram DM">Instagram DM</option>
                         </select>
                       </div>
@@ -1763,9 +1804,7 @@ export function App() {
                       disabled={isSendingEmail}
                       className="w-full border border-[#D9A1AE]/75 bg-[#581C2B] py-4 text-xs uppercase tracking-[0.24em] text-[#F3EEE9] transition-all duration-300 hover:border-[#F3EEE9] hover:bg-[#6D2336] disabled:opacity-60"
                     >
-                      {isSendingEmail
-                        ? 'Sending to Email...'
-                        : 'Send Booking Directly to Email'}
+                      {submitButtonLabel}
                     </button>
                   </form>
 
